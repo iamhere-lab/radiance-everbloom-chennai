@@ -103,6 +103,9 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);b
 .field label{display:block;font-size:.76rem;font-weight:700;color:var(--navy);margin-bottom:5px}
 .field input,.field select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;background:#fdfafc;transition:.2s}
 .field input:focus,.field select:focus{outline:0;border-color:var(--magenta);background:#fff}
+.phone-row{display:flex;gap:8px}
+.phone-row .cc-select{flex:none;width:auto;min-width:98px;padding-right:8px}
+.phone-row input{flex:1;min-width:0}
 .consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;font-size:.72rem;color:var(--muted);line-height:1.45}
 .consent input{margin-top:3px;flex:none;width:15px;height:15px;accent-color:var(--magenta)}
 .consent a{color:var(--magenta);text-decoration:underline}
@@ -352,7 +355,22 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
           <input id="h-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
         <p class="err" data-for="h-name">Please enter your name.</p>
         <div class="field"><label for="h-phone">Phone number</label>
-          <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required /></div>
+          <div class="phone-row">
+            <select id="h-cc" name="cc" class="cc-select" aria-label="Country code">
+              <option value="91" selected>🇮🇳 +91</option>
+              <option value="971">🇦🇪 +971</option>
+              <option value="968">🇴🇲 +968</option>
+              <option value="966">🇸🇦 +966</option>
+              <option value="974">🇶🇦 +974</option>
+              <option value="965">🇰🇼 +965</option>
+              <option value="65">🇸🇬 +65</option>
+              <option value="60">🇲🇾 +60</option>
+              <option value="1">🇺🇸 +1</option>
+              <option value="44">🇬🇧 +44</option>
+              <option value="61">🇦🇺 +61</option>
+            </select>
+            <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
+          </div></div>
         <p class="err" data-for="h-phone">Please enter a valid 10-digit mobile number.</p>
         <div class="field"><label for="h-config">Configuration of interest</label>
           <select id="h-config" name="configuration"><option value="">Select</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Not sure yet</option></select></div>
@@ -574,7 +592,22 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
             <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
           <p class="err" data-for="f-name">Please enter your name.</p>
           <div class="field"><label for="f-phone">Phone number</label>
-            <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required /></div>
+            <div class="phone-row">
+              <select id="f-cc" name="cc" class="cc-select" aria-label="Country code">
+                <option value="91" selected>🇮🇳 +91</option>
+                <option value="971">🇦🇪 +971</option>
+                <option value="968">🇴🇲 +968</option>
+                <option value="966">🇸🇦 +966</option>
+                <option value="974">🇶🇦 +974</option>
+                <option value="965">🇰🇼 +965</option>
+                <option value="65">🇸🇬 +65</option>
+                <option value="60">🇲🇾 +60</option>
+                <option value="1">🇺🇸 +1</option>
+                <option value="44">🇬🇧 +44</option>
+                <option value="61">🇦🇺 +61</option>
+              </select>
+              <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
+            </div></div>
           <p class="err" data-for="f-phone">Please enter a valid 10-digit mobile number.</p>
           <div class="field"><label for="f-email">Email (optional)</label>
             <input id="f-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" /></div>
@@ -665,6 +698,16 @@ gg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();gal
 /* lead forms — no junk-lead filters; consent required */
 function clearErrs(f){f.querySelectorAll('.err').forEach(e=>e.style.display='none');}
 function showErr(f,field){const e=f.parentElement.querySelector('.err[data-for="'+field+'"]')||f.querySelector('.err[data-for="'+field+'"]');if(e)e.style.display='block';}
+/* phone validation — blocks malformed/obvious-junk numbers without over-filtering real leads */
+function validPhone(cc,d){
+  if(!d) return false;
+  if(/^(\d)\1+$/.test(d)) return false;                 // all same digit (0000000000)
+  if('012345678901234567890'.indexOf(d)>=0 && d.length>=8) return false; // ascending run (1234567890)
+  if(cc==='91') return /^[6-9]\d{9}$/.test(d);          // valid Indian mobile: 10 digits, starts 6-9
+  return d.length>=7 && d.length<=14;                   // other countries: sane length
+}
+/* restrict phone fields to digits as the user types */
+document.querySelectorAll('.lead-form input[name=phone]').forEach(i=>i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(0,15);}));
 function handleForm(formId,okId,noteId){
   const form=document.getElementById(formId); if(!form)return;
   const note=document.getElementById(noteId); if(note)note.textContent='By submitting, you agree to be contacted by '+CONFIG.CHANNEL_PARTNER_NAME+' about '+CONFIG.PROJECT+'.';
@@ -672,10 +715,11 @@ function handleForm(formId,okId,noteId){
     e.preventDefault(); clearErrs(form);
     const data=Object.fromEntries(new FormData(form).entries()); let valid=true;
     if(!data.name||!data.name.trim()){showErr(form,form.querySelector('[name=name]').id);valid=false;}
-    const digits=(data.phone||'').replace(/\D/g,''); if(digits.length<10){showErr(form,form.querySelector('[name=phone]').id);valid=false;}
+    const cc=(data.cc||'91').replace(/\D/g,''); const digits=(data.phone||'').replace(/\D/g,'');
+    if(!validPhone(cc,digits)){showErr(form,form.querySelector('[name=phone]').id);valid=false;}
     if(!form.querySelector('[name=consent]').checked){showErr(form,'consent');valid=false;}
     if(!valid)return;
-    const payload={project:CONFIG.PROJECT,name:data.name.trim(),phone:digits,email:data.email||'',configuration:data.configuration||'',consent:true,source:formId,page:location.href,ts:new Date().toISOString()};
+    const payload={project:CONFIG.PROJECT,name:data.name.trim(),country_code:'+'+cc,phone:'+'+cc+digits,phone_local:digits,email:data.email||'',configuration:data.configuration||'',consent:true,source:formId,page:location.href,ts:new Date().toISOString()};
     const btn=form.querySelector('button[type=submit]');const old=btn.textContent;btn.textContent='Sending…';btn.disabled=true;
     try{ if(CONFIG.LEAD_ENDPOINT){await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
       track('lead_submit',{source:formId}); form.style.display='none'; document.getElementById(okId).style.display='block';
