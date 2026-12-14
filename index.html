@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#d6006e" />
+<title>Radiance Everbloom — Noombal, Chennai</title>
+<meta name="claude:search" content="Lead-generation landing page for Radiance Everbloom, a premium low-rise residential project of 2, 3 and 4 BHK apartments near Vanagaram (Noombal), West Chennai, by Radiance Realty. A full-width elevation render fills the hero behind the enquiry form, followed by an intro band, highlights, floor plans, gallery, amenities, location, a why-Vanagaram section and an about-developer section. Magenta, navy and gold real-estate microsite built to match the Assetz Niwa & Neo landing-page structure." />
+<meta name="description" content="Radiance Everbloom — CMDA-approved premium 2, 3 &amp; 4 BHK low-rise apartments near Vanagaram, West Chennai. 6.21 acres, 460 homes, 39 amenities, a 27,711 sq ft 5-level clubhouse, 100% Vaastu. Launch price ₹7,999/sq ft." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+<style>
+/* ===================== CONFIG NOTE =====================
+   Lead / WhatsApp / tracking hooks live in the CONFIG object in the
+   <script> block at the bottom. Nothing fires until set.
+   Brand: magenta #d6006e · navy #15306b · gold #b89245 (per brochure).
+   Structure mirrors the Assetz Niwa & Neo reference landing page.
+   ======================================================= */
+:root{
+  --magenta:#d6006e;--magenta-deep:#a30154;--magenta-soft:#e85fa0;
+  --navy:#15306b;--navy-deep:#0e2350;
+  --gold:#b89245;--gold-deep:#8a6f2e;--olive:#8a7a33;
+  --orange:#f58220;--amber:#fdb913;
+  --blush:#fdf2f7;--blush-2:#fbe6f0;--cream:#fbf7f1;
+  --ink:#2a2230;--muted:#6b6472;--line:#f0e2ea;--white:#fff;
+  --radius:14px;--shadow:0 20px 55px -28px rgba(166,0,90,.45);--maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{font-family:'Figtree',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.12;color:var(--navy)}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.eyebrow{font-family:'Figtree';font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;color:var(--magenta)}
+.sec{padding:78px 0;position:relative;overflow:hidden}
+.sec-head{max-width:720px;margin:0 auto 46px;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4vw,3rem);margin:10px 0 10px}
+.sec-head p{color:var(--muted)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:10px 16px;border-radius:8px;z-index:200}
+
+/* blossom corner motif */
+.bloom{position:absolute;width:200px;height:200px;opacity:.5;pointer-events:none;z-index:0}
+.bloom svg{width:100%;height:100%}
+.sec>.wrap{position:relative;z-index:1}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Figtree';font-weight:700;font-size:.95rem;cursor:pointer;border:0;padding:14px 26px;border-radius:999px;transition:.25s;line-height:1}
+.btn-magenta{background:linear-gradient(135deg,var(--magenta),var(--magenta-deep));color:#fff;box-shadow:0 14px 28px -12px rgba(214,0,110,.7)}
+.btn-magenta:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-deep)}
+.btn-ghost{background:transparent;border:1.5px solid var(--magenta);color:var(--magenta)}
+.btn-ghost:hover{background:var(--magenta);color:#fff}
+.btn-light{background:#fff;color:var(--navy);border:1.5px solid rgba(255,255,255,.6)}
+.btn-light:hover{border-color:var(--gold)}
+.btn-block{width:100%}
+
+/* ===== HEADER ===== */
+header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;padding:10px 22px;max-width:var(--maxw);margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .emblem{width:42px;height:42px;flex:none}
+.brand-txt .nm{font-family:'Source Serif 4',serif;font-weight:700;letter-spacing:.12em;color:var(--olive);font-size:1.12rem;line-height:1;text-transform:uppercase}
+.brand-txt .byr{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
+.brand-div{width:1px;height:30px;background:var(--line);flex:none}
+.acp-note{font-size:.62rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:500;opacity:.7;line-height:1.35;max-width:130px}
+@media(max-width:480px){.brand-div,.acp-note{display:none}}
+.hcall{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--magenta);font-size:.95rem}
+.hcall svg{width:18px;height:18px;fill:var(--magenta)}
+@media(max-width:620px){.hcall .lbl{display:none}}
+
+/* ===== HERO (elevation render as background, form overlaid — matches reference) ===== */
+.hero{position:relative;color:#fff;padding:56px 0 64px;background:var(--navy-deep);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url('img/podium.jpg') center 30%/cover no-repeat;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(180deg,rgba(8,20,48,.22) 0%,rgba(8,20,48,.05) 40%,rgba(8,20,48,.55) 100%),
+  linear-gradient(100deg,rgba(8,20,48,.86) 0%,rgba(8,20,48,.56) 45%,rgba(8,20,48,.18) 78%,rgba(8,20,48,0) 100%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .92fr;gap:46px;align-items:center}
+.hero-copy{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45)}
+.tagline{font-family:'Figtree';font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-size:.78rem;margin-bottom:14px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero h1 .accent{color:var(--amber);font-style:italic}
+.hero .sub{color:rgba(255,255,255,.96);margin-top:14px;font-size:1.05rem;max-width:46ch}
+.hero .price-row{display:flex;align-items:baseline;gap:14px;margin-top:22px;flex-wrap:wrap}
+.hero .price{font-family:'Source Serif 4';font-size:2rem;color:#fff;font-weight:700;line-height:1}
+.hero .price small{display:block;font-family:'Figtree';font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:3px}
+.hero .sqrange{color:rgba(255,255,255,.85);font-size:.9rem;border-left:1px solid rgba(255,255,255,.35);padding-left:14px}
+.hero-stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
+.hero-stats .hs b{font-family:'Source Serif 4';font-size:1.6rem;font-weight:700;color:#fff;display:block;line-height:1}
+.hero-stats .hs span{font-size:.76rem;color:rgba(255,255,255,.88)}
+
+.lead-card{background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);border:1px solid var(--line)}
+.lead-card h3{font-size:1.5rem;margin-bottom:2px;color:var(--navy)}
+.lead-card .lc-sub{font-size:.86rem;color:var(--muted);margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.76rem;font-weight:700;color:var(--navy);margin-bottom:5px}
+.field input,.field select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;background:#fdfafc;transition:.2s}
+.field input:focus,.field select:focus{outline:0;border-color:var(--magenta);background:#fff}
+.consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;font-size:.72rem;color:var(--muted);line-height:1.45}
+.consent input{margin-top:3px;flex:none;width:15px;height:15px;accent-color:var(--magenta)}
+.consent a{color:var(--magenta);text-decoration:underline}
+.form-note{font-size:.67rem;color:#a89fae;margin-top:12px;line-height:1.45;text-align:center}
+.err{display:none;color:#b4442e;font-size:.72rem;margin-top:-6px;margin-bottom:8px}
+.ok-msg{display:none;text-align:center;padding:30px 10px}
+.ok-msg .ok-ic{font-size:2.2rem}
+.ok-msg h3{margin:10px 0 6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:30px}.hero::before{background-position:center}}
+@media(max-width:480px){.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px;margin-top:22px}}
+
+/* ===== INTRO BAND (identity + facts) ===== */
+.identity{background:var(--cream)}
+.identity .lead-line{text-align:center;max-width:840px;margin:0 auto 34px}
+.identity .lead-line h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:10px}
+.former{font-size:.82rem;color:var(--muted);margin-top:14px}
+.former b{color:var(--magenta)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.fact{display:flex;gap:13px;align-items:flex-start;padding:20px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact .fi{width:40px;height:40px;flex:none;border-radius:11px;background:var(--blush-2);display:flex;align-items:center;justify-content:center}
+.fact .ic{width:21px;height:21px;color:var(--magenta)}
+.fact .k{font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--magenta);font-weight:700}
+.fact .v{font-family:'Source Serif 4';font-size:1.3rem;font-weight:600;color:var(--navy);margin-top:3px}
+@media(max-width:560px){
+  .fact{flex-direction:column;gap:7px;padding:14px 9px}
+  .fact .fi{width:32px;height:32px;border-radius:9px}
+  .fact .ic{width:17px;height:17px}
+  .fact .k{font-size:.58rem;letter-spacing:.05em}
+  .fact .v{font-size:.95rem}
+}
+
+/* ===== HIGHLIGHTS ===== */
+.highlights{background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:#fff}
+.highlights h2,.highlights .eyebrow{color:#fff}
+.highlights .eyebrow{color:var(--amber)}
+.highlights .sec-head p{color:rgba(255,255,255,.72)}
+.hl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hl{background:transparent;border:0;border-top:2px solid rgba(253,185,19,.45);border-radius:0;padding:22px 14px 4px}
+.hl .ic{width:auto;height:auto;background:none;border-radius:0;display:block;margin-bottom:10px;font-family:'Source Serif 4',serif;font-weight:700;font-size:2.6rem;color:var(--amber);line-height:1}
+.hl b{font-family:'Source Serif 4';font-size:1.3rem;font-weight:600;color:#fff;display:block;margin-bottom:6px}
+.hl p{color:rgba(255,255,255,.75);font-size:.92rem}
+@media(max-width:820px){.hl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.hl-grid{grid-template-columns:1fr}}
+
+/* ===== FLOOR PLANS ===== */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 36px -26px rgba(166,0,90,.35)}
+.plan .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--line);background:#f3eef1;cursor:pointer}
+.plan .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.plan .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(21,48,107,.2),rgba(255,255,255,.08));z-index:1}
+.plan .thumb .lock{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center}
+.plan .thumb .lock span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.93);padding:8px 16px;border-radius:999px;color:var(--magenta);font-size:.82rem;font-weight:700;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.plan .thumb .lock svg{width:15px;height:15px;fill:var(--magenta)}
+.plan .pbody{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.plan .ptag{font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--magenta)}
+.plan h3{font-size:1.7rem;margin:4px 0 2px}
+.plan .pmeta{font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.plan .pprice{font-family:'Source Serif 4';font-size:1.5rem;font-weight:700;color:var(--navy);margin-bottom:auto}
+.plan .pprice small{display:block;font-family:'Figtree';font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.11em}
+.plan .btn{margin-top:16px}
+.plan-foot{font-size:.74rem;color:var(--muted);text-align:center;margin-top:20px;max-width:780px;margin-left:auto;margin-right:auto}
+@media(max-width:820px){.plans-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+
+/* ===== GALLERY ===== */
+.gallery{background:var(--cream)}
+.gal-scroller{position:relative}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--magenta);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+.gal-nav:hover{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.gal-nav.prev{left:-8px}.gal-nav.next{right:-8px}
+.gal-grid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 16px}
+.gal-grid::-webkit-scrollbar{height:6px}
+.gal-grid::-webkit-scrollbar-thumb{background:var(--blush-2);border-radius:3px}
+.gal{flex:0 0 clamp(270px,45%,380px);min-width:0;scroll-snap-align:start;aspect-ratio:4/3;border-radius:12px;overflow:hidden;position:relative;margin:0;background:var(--blush-2)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:.82rem;font-weight:600;padding:14px 16px;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+@media(max-width:600px){.gal-nav{display:none}}
+
+/* ===== AMENITIES (clubhouse folded in) ===== */
+.amenities{background:var(--white)}
+.club-shot{border-radius:16px;overflow:hidden;margin:0 auto 22px;box-shadow:var(--shadow);max-height:400px}
+.club-shot img{width:100%;height:100%;object-fit:cover;display:block;max-height:400px}
+.club-band{background:linear-gradient(135deg,var(--magenta),var(--magenta-deep));color:#fff;border-radius:18px;padding:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin-bottom:40px}
+.club-band .cb b{font-family:'Source Serif 4';font-size:1.9rem;font-weight:700;display:block;line-height:1}
+.club-band .cb span{font-size:.8rem;color:rgba(255,255,255,.85)}
+.am-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.am-group{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.am-group h3{font-size:1.3rem;color:var(--magenta);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.am-group h3 .gd{width:28px;height:28px;border-radius:8px;background:var(--blush-2);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.am-list{display:flex;flex-wrap:wrap;gap:8px}
+.am-list .chip{background:var(--blush);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.8rem;color:var(--ink)}
+.am-note{text-align:center;color:var(--muted);font-size:.76rem;margin-top:18px}
+@media(max-width:820px){.am-groups{grid-template-columns:1fr}}
+@media(max-width:620px){.club-band{grid-template-columns:repeat(2,1fr);gap:24px}}
+
+/* ===== LOCATION ===== */
+.location{background:var(--cream)}
+.loc-intro{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.tab{padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:.84rem;color:var(--muted);cursor:pointer;transition:.2s}
+.tab.active{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.loc-showcase{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:28px}
+.loc-showcase a{display:block;position:relative}
+.loc-showcase img{width:100%;display:block}
+.loc-showcase .loc-cta{position:absolute;right:14px;bottom:14px;background:var(--magenta);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.loc-wrap{max-width:720px;margin:0 auto}
+.loc-list{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.loc-row{display:flex;justify-content:space-between;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line);font-size:.92rem}
+.loc-row:last-child{border-bottom:0}
+.loc-row .dist{font-weight:700;color:var(--magenta);white-space:nowrap}
+
+/* ===== WHY VANAGARAM ===== */
+.whyv{background:var(--white)}
+.whyv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.wv{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.wv .big{font-family:'Source Serif 4';font-size:2rem;font-weight:700;color:var(--magenta);line-height:1}
+.wv .big small{font-size:.9rem;color:var(--muted)}
+.wv h3{font-size:1.1rem;margin:10px 0 6px}
+.wv p{color:var(--muted);font-size:.88rem}
+@media(max-width:820px){.whyv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:460px){.whyv-grid{grid-template-columns:1fr}}
+
+/* ===== ABOUT DEVELOPER ===== */
+.dev{background:linear-gradient(160deg,var(--navy),var(--navy-deep));color:#fff}
+.dev .eyebrow{color:var(--amber)}
+.dev-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.dev-copy h2{color:#fff;font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
+.dev-copy p{color:rgba(255,255,255,.82);margin-bottom:12px}
+.dev-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ds{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px}
+.ds b{font-family:'Source Serif 4';font-size:2.1rem;font-weight:700;color:var(--amber);display:block;line-height:1}
+.ds span{font-size:.82rem;color:rgba(255,255,255,.8)}
+.dev-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dev-tags .tg{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 14px;font-size:.78rem;color:#fff}
+@media(max-width:760px){.dev-wrap{grid-template-columns:1fr}}
+
+/* ===== FINAL LEAD ===== */
+.final{background:var(--blush)}
+.final-wrap{display:grid;grid-template-columns:1fr .85fr;gap:40px;align-items:center}
+.final-copy h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin-bottom:14px}
+.final-copy ul{list-style:none;margin:16px 0}
+.final-copy li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.final-copy li .tk{color:var(--magenta);font-weight:800;flex:none}
+.trust{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.trust .t b{font-family:'Source Serif 4';font-size:1.5rem;font-weight:700;color:var(--navy);display:block;line-height:1}
+.trust .t span{font-size:.74rem;color:var(--muted)}
+@media(max-width:800px){.final-wrap{grid-template-columns:1fr}}
+
+/* ===== FOOTER ===== */
+footer.site{background:var(--navy-deep);color:rgba(255,255,255,.72);padding:48px 0 30px;font-size:.84rem}
+footer.site .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:28px}
+footer.site h4{color:#fff;font-size:1.15rem;margin-bottom:12px}
+footer.site a:hover{color:var(--amber)}
+footer.site .flinks{display:flex;flex-direction:column;gap:8px}
+footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:.73rem;color:rgba(255,255,255,.52);line-height:1.6}
+@media(max-width:700px){footer.site .fcols{grid-template-columns:1fr}}
+
+/* ===== STICKY MOBILE CTA + WA ===== */
+.mcta{position:fixed;bottom:0;left:0;right:0;z-index:90;display:none;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(0,0,0,.3)}
+.mcta a{flex:1;padding:14px;text-align:center;font-weight:700;font-size:.92rem}
+.mcta .m-call{color:var(--navy)}
+.mcta .m-enq{background:var(--magenta);color:#fff}
+@media(max-width:700px){.mcta{display:flex}body{padding-bottom:54px}}
+.wa{position:fixed;right:18px;bottom:72px;z-index:95;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa svg{width:30px;height:30px;fill:#fff}
+@media(min-width:701px){.wa{bottom:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lead">Skip to enquiry form</a>
+
+<!-- blossom + emblem SVG templates -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="blossom">
+    <g fill="#f4a9cf">
+      <ellipse cx="50" cy="20" rx="12" ry="22"/><ellipse cx="50" cy="80" rx="12" ry="22"/>
+      <ellipse cx="20" cy="50" rx="22" ry="12"/><ellipse cx="80" cy="50" rx="22" ry="12"/>
+      <ellipse cx="29" cy="29" rx="18" ry="11" transform="rotate(45 29 29)"/>
+      <ellipse cx="71" cy="29" rx="18" ry="11" transform="rotate(-45 71 29)"/>
+      <ellipse cx="29" cy="71" rx="18" ry="11" transform="rotate(-45 29 71)"/>
+      <ellipse cx="71" cy="71" rx="18" ry="11" transform="rotate(45 71 71)"/>
+    </g>
+    <circle cx="50" cy="50" r="9" fill="#d6006e"/>
+  </g>
+  <g id="emblem">
+    <g fill="#d6006e">
+      <path d="M50 8 C44 20 44 28 50 36 C56 28 56 20 50 8Z"/><path d="M50 92 C44 80 44 72 50 64 C56 72 56 80 50 92Z"/>
+      <path d="M8 50 C20 44 28 44 36 50 C28 56 20 56 8 50Z"/><path d="M92 50 C80 44 72 44 64 50 C72 56 80 56 92 50Z"/>
+      <path d="M20 20 C30 24 35 30 37 38 C29 36 23 31 20 20Z"/><path d="M80 20 C70 24 65 30 63 38 C71 36 77 31 80 20Z"/>
+      <path d="M20 80 C30 76 35 70 37 62 C29 64 23 69 20 80Z"/><path d="M80 80 C70 76 65 70 63 62 C71 64 77 69 80 80Z"/>
+    </g>
+    <circle cx="50" cy="50" r="8" fill="#e85fa0"/>
+  </g>
+  <g id="ico" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></g>
+  <symbol id="ic-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.7 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+  <symbol id="ic-land" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></symbol>
+  <symbol id="ic-units" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a1 1 0 011-1h8a1 1 0 011 1v16M15 21V9h3a1 1 0 011 1v11M3 21h18M8 8h3M8 12h3M8 16h3"/></symbol>
+  <symbol id="ic-towers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9h5v12M15 21V3h5v18M3 21h18M6 13h1M6 16h1M17 7h1M17 11h1M17 15h1"/></symbol>
+  <symbol id="ic-config" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 11h16M11 4v16"/></symbol>
+  <symbol id="ic-area" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3h-6M21 3v6M21 3l-7 7M3 21h6M3 21v-6M3 21l7-7"/></symbol>
+  <symbol id="ic-structure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></symbol>
+  <symbol id="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-7 5-13 14-14 1 9-5 15-14 14z"/><path d="M9 15c2-3 4-5 7-6"/></symbol>
+  <symbol id="ic-approval" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 7.6-7 9-4-1.4-7-4.4-7-9V5.5L12 3z"/><path d="M9 12l2 2 4-4"/></symbol>
+</defs></svg>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="hbar">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><use href="#emblem"/></svg>
+      <div class="brand-txt">
+        <div class="nm">Everbloom</div>
+        <div class="byr">by Radiance</div>
+      </div>
+      <span class="brand-div" aria-hidden="true"></span>
+      <span class="acp-note">Authorized Channel Partner</span>
+    </div>
+    <a class="hcall" id="hdr-call" href="#lead">
+      <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.3 1l-2.2 2.3z"/></svg>
+      <span class="lbl">Call Sales Team</span>
+    </a>
+  </div>
+</header>
+
+<!-- ===== HERO — elevation render fills the background, form overlaid ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Premium low-rise living at <span class="accent">Vanagaram</span>, Chennai</h1>
+      <p class="sub">2, 3 &amp; 4 BHK homes across 6.21 acres — 900 m off Poonamallee High Road, in fast-growing West Chennai. From the house of Radiance.</p>
+      <div class="price-row">
+        <div class="price"><small>Starting From</small>₹75 L<span style="font-size:1rem">*</span></div>
+        <div class="sqrange">2, 3 &amp; 4 BHK · 939 – 2,147 sq ft<br>40% open space</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hs"><b>6.21</b><span>Acres</span></div>
+        <div class="hs"><b>460</b><span>Residences</span></div>
+        <div class="hs"><b>39</b><span>Amenities</span></div>
+        <div class="hs"><b>27,711</b><span>sq ft clubhouse</span></div>
+      </div>
+    </div>
+
+    <div class="lead-card" id="lead">
+      <form id="hero-form" class="lead-form" novalidate>
+        <h3>Get Price Sheet &amp; Best Price</h3>
+        <p class="lc-sub">Floor plans, cost sheet &amp; best price — straight to your phone.</p>
+        <div class="field"><label for="h-name">Full name</label>
+          <input id="h-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
+        <p class="err" data-for="h-name">Please enter your name.</p>
+        <div class="field"><label for="h-phone">Phone number</label>
+          <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required /></div>
+        <p class="err" data-for="h-phone">Please enter a valid 10-digit mobile number.</p>
+        <div class="field"><label for="h-config">Configuration of interest</label>
+          <select id="h-config" name="configuration"><option value="">Select</option><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option><option>Not sure yet</option></select></div>
+        <label class="consent"><input type="checkbox" name="consent" required />
+          <span>I agree to be contacted about Radiance Everbloom and accept the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+        <p class="err" data-for="consent">Please tick the consent box to continue.</p>
+        <button type="submit" class="btn btn-magenta btn-block">Get Price Sheet &amp; Best Price →</button>
+        <p class="form-note" id="hero-note"></p>
+      </form>
+      <div class="ok-msg" id="hero-ok"><div class="ok-ic">🌸</div><h3>Thank you!</h3><p>Our sales team will reach out shortly with the price sheet and pricing details.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTRO BAND ===== -->
+<section class="sec identity">
+  <div class="wrap">
+    <div class="lead-line">
+      <span class="eyebrow">Welcome to Everbloom</span>
+      <h2>Premium 2, 3 &amp; 4 BHK apartments near Vanagaram, West Chennai</h2>
+      <p>A marquee project from the house of Radiance — 460 thoughtfully designed low-rise homes sprawled across 6.21 acres, with 40% open space, a grand double-height lobby and a 27,711 sq ft clubhouse. Modern, chic and 100% Vaastu-aligned.</p>
+      <p class="former"><b>RERA:</b> <span id="rera-no">TNRERA/2/BLG/0397/2026</span> &nbsp;·&nbsp; CMDA Approved</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-location"/></svg></span><div class="ft"><div class="k">Location</div><div class="v">Noombal, near Vanagaram</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-land"/></svg></span><div class="ft"><div class="k">Land Extent</div><div class="v">6.21 Acres</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-units"/></svg></span><div class="ft"><div class="k">Total Units</div><div class="v">460 Residences</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-towers"/></svg></span><div class="ft"><div class="k">Blocks &amp; Towers</div><div class="v">1 Block · Towers A–E</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-config"/></svg></span><div class="ft"><div class="k">Configurations</div><div class="v">2, 3 &amp; 4 BHK</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-area"/></svg></span><div class="ft"><div class="k">Built-up Area</div><div class="v">939 – 2,147 sq ft</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-structure"/></svg></span><div class="ft"><div class="k">Structure</div><div class="v">Basement + Ground + 5 Floors</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-open"/></svg></span><div class="ft"><div class="k">Open Space</div><div class="v">40% &nbsp;·&nbsp; 30% UDS</div></div></div>
+      <div class="fact"><span class="fi"><svg class="ic" viewBox="0 0 24 24"><use href="#ic-approval"/></svg></span><div class="ft"><div class="k">Approval</div><div class="v">CMDA Approved</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HIGHLIGHTS ===== -->
+<section class="sec highlights">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Everbloom — Truly WOW</span>
+      <h2>Six reasons to call it home</h2>
+      <p>Thoughtfully curated for comfortable, future-ready living.</p>
+    </div>
+    <div class="hl-grid">
+      <div class="hl"><div class="ic">01</div><b>More room for life</b><p>6.21 acres with 40% open space — landscaped gardens, walking paths and a completely vehicle-free podium.</p></div>
+      <div class="hl"><div class="ic">02</div><b>Superbly connected</b><p>Velappanchavadi Metro 2.2 km, Maduravoyal Flyover 2.7 km, Poonamallee Metro 5.8 km — Porur &amp; Vadapalani within easy reach.</p></div>
+      <div class="hl"><div class="ic">03</div><b>Thoughtfully designed</b><p>2, 3 &amp; 4 BHK from 939–2,147 sq ft, spacious balconies, cross-ventilation and 100% Vaastu compliance.</p></div>
+      <div class="hl"><div class="ic">04</div><b>Beyond the ordinary</b><p>A grand double-height entrance lobby and a 27,711 sq ft clubhouse across five levels, with 39 premium amenities.</p></div>
+      <div class="hl"><div class="ic">05</div><b>A promising future</b><p>Vanagaram is one of West Chennai's fastest-growing addresses — strong appreciation potential and 30% UDS.</p></div>
+      <div class="hl"><div class="ic">06</div><b>A name Chennai trusts</b><p>Built by Radiance — 77+ years of engineering legacy, 44+ landmark developments and on-time delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOOR PLANS & PRICE LIST ===== -->
+<section class="sec plans">
+  <div class="bloom" style="bottom:-50px;left:-40px"><svg viewBox="0 0 100 100"><use href="#blossom"/></svg></div>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Floor Plans &amp; Price List</span><h2>Choose the home that fits you</h2>
+      <p>2, 3 &amp; 4 BHK layouts from 939 to 2,147 sq ft, from the ₹7,999/sq ft base rate.</p></div>
+    <div class="plans-grid">
+      <div class="plan"><div class="thumb js-plan" data-plan="2 BHK"><img src="img/plan-2bhk.jpg" alt="2 BHK floor plan preview (blurred)" loading="lazy"/><span class="lock"><span><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 016 0v2H9z"/></svg>Unlock full plan</span></span></div><div class="pbody">
+        <div class="ptag">Compact · Efficient</div><h3>2 BHK</h3><div class="pmeta">From 939 sq ft · Towers A–E</div>
+        <div class="pprice"><small>Starting</small>₹75.1 L*</div>
+        <button class="btn btn-ghost js-plan" data-plan="2 BHK">Download Floor Plan</button></div></div>
+      <div class="plan"><div class="thumb js-plan" data-plan="3 BHK"><img src="img/plan-3bhk.jpg" alt="3 BHK floor plan preview (blurred)" loading="lazy"/><span class="lock"><span><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 016 0v2H9z"/></svg>Unlock full plan</span></span></div><div class="pbody">
+        <div class="ptag">Most Popular</div><h3>3 BHK</h3><div class="pmeta">Mid-range built-up · Towers A–E</div>
+        <div class="pprice"><small>On Request</small>Price on request</div>
+        <button class="btn btn-ghost js-plan" data-plan="3 BHK">Download Floor Plan</button></div></div>
+      <div class="plan"><div class="thumb js-plan" data-plan="4 BHK"><img src="img/plan-4bhk.jpg" alt="4 BHK floor plan preview (blurred)" loading="lazy"/><span class="lock"><span><svg viewBox="0 0 24 24"><path d="M17 9V7a5 5 0 00-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 016 0v2H9z"/></svg>Unlock full plan</span></span></div><div class="pbody">
+        <div class="ptag">Premium</div><h3>4 BHK</h3><div class="pmeta">Up to 2,147 sq ft · Towers A–E</div>
+        <div class="pprice"><small>Up to</small>₹1.72 Cr*</div>
+        <button class="btn btn-ghost js-plan" data-plan="4 BHK">Download Floor Plan</button></div></div>
+    </div>
+    <p class="plan-foot">*Indicative pricing derived from the ₹7,999/sq ft base rate on the stated built-up area range; exclusive of GST, registration and other statutory charges. Final price, area and availability are confirmed on the official cost sheet. Plans and images are artist's impressions.</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="sec gallery">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Gallery</span><h2>A glimpse of Everbloom</h2>
+      <p>Artist's impressions from the project.</p></div>
+    <div class="gal-scroller">
+      <button class="gal-nav prev" id="gal-prev" aria-label="Previous">‹</button>
+      <div class="gal-grid" id="gal-grid" tabindex="0">
+        <figure class="gal"><img src="img/podium.jpg" alt="Landscaped podium and towers" loading="lazy"/><figcaption>Landscaped podium &amp; towers</figcaption></figure>
+        <figure class="gal"><img src="img/clubhouse.jpg" alt="The 27,711 sq ft clubhouse" loading="lazy"/><figcaption>The 27,711 sq ft clubhouse</figcaption></figure>
+        <figure class="gal"><img src="img/kids.jpg" alt="Outdoor play and fitness zones" loading="lazy"/><figcaption>Outdoor play &amp; fitness zones</figcaption></figure>
+        <figure class="gal"><img src="img/night.jpg" alt="Radiance Everbloom at night" loading="lazy"/><figcaption>Everbloom by night</figcaption></figure>
+      </div>
+      <button class="gal-nav next" id="gal-next" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AMENITIES (clubhouse folded in) ===== -->
+<section class="sec amenities">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">World-Class Amenities</span><h2>39 amenities. 5 floors. One grand clubhouse.</h2>
+      <p>A perfect bouquet of amenities for the entire family.</p></div>
+    <div class="club-shot"><img src="img/clubhouse.jpg" alt="The 27,711 sq ft clubhouse, spread across five levels (artist's impression)" loading="lazy" /></div>
+    <div class="club-band">
+      <div class="cb"><b>27,711</b><span>sq ft clubhouse</span></div>
+      <div class="cb"><b>5</b><span>clubhouse levels</span></div>
+      <div class="cb"><b>39</b><span>premium amenities</span></div>
+      <div class="cb"><b>65%</b><span>basement car parking</span></div>
+    </div>
+    <div class="am-groups">
+      <div class="am-group"><h3><span class="gd">🏛️</span>Clubhouse</h3><div class="am-list">
+        <span class="chip">Swimming pool</span><span class="chip">Kids' pool</span><span class="chip">Unisex gym</span>
+        <span class="chip">Aerobics / Zumba / Yoga</span><span class="chip">Multipurpose hall</span><span class="chip">AV room</span>
+        <span class="chip">Indoor games</span><span class="chip">Kids play + ball pit</span><span class="chip">Creche</span>
+        <span class="chip">Co-working + conference</span><span class="chip">Library</span><span class="chip">Space for spa</span>
+        <span class="chip">Association room</span><span class="chip">Convenio store</span><span class="chip">Multi-functional room</span></div></div>
+      <div class="am-group"><h3><span class="gd">🌿</span>Open Amenities</h3><div class="am-list">
+        <span class="chip">Multipurpose garden</span><span class="chip">Sculpture plaza</span><span class="chip">Totlot play</span>
+        <span class="chip">Outdoor gym</span><span class="chip">Play lawn</span><span class="chip">Aroma garden</span>
+        <span class="chip">BBQ plaza</span><span class="chip">Hammock swing zone</span><span class="chip">Kids play area</span>
+        <span class="chip">Senior citizens' plaza</span><span class="chip">Maze garden</span><span class="chip">Jogging track</span></div></div>
+      <div class="am-group"><h3><span class="gd">🏏</span>In the OSR Park</h3><div class="am-list">
+        <span class="chip">Pond</span><span class="chip">Net cricket</span><span class="chip">Skating rink</span>
+        <span class="chip">Hobby zone plaza</span><span class="chip">Half basketball court</span><span class="chip">Yoga / meditation garden</span>
+        <span class="chip">Seasonal garden</span><span class="chip">Reflexology pathway</span><span class="chip">Multi-purpose court</span>
+        <span class="chip">Kids adventure park</span></div></div>
+    </div>
+    <p class="am-note">OSR amenities are in the open-space reservation area. EV charging is provided at all car parks, including visitor parking, with app-based visitor-management security.</p>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section class="sec location">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Location</span><h2>A WOW location in West Chennai</h2></div>
+    <p class="loc-intro">Near Vanagaram, 900 m from Poonamallee High Road, Everbloom puts metros, schools, hospitals, workplaces and malls within easy reach — with the upcoming 133 km Chennai Peripheral Ring Road adding to its growth.</p>
+    <div class="loc-showcase">
+      <a href="https://maps.app.goo.gl/YSP3tjFXsEjMVUK77" target="_blank" rel="noopener">
+        <img src="img/location-map.jpg" alt="Radiance Everbloom location map — near Vanagaram, West Chennai, with nearby schools, hospitals, metro stations and malls" loading="lazy"/>
+        <span class="loc-cta">📍 Open in Google Maps</span>
+      </a>
+    </div>
+    <div class="loc-wrap">
+      <div class="tabs" id="loc-tabs">
+        <button class="tab active" data-tab="connectivity">Connectivity</button>
+        <button class="tab" data-tab="education">Education</button>
+        <button class="tab" data-tab="healthcare">Healthcare</button>
+        <button class="tab" data-tab="work">Work &amp; Retail</button>
+      </div>
+      <div class="loc-list" id="loc-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY VANAGARAM ===== -->
+<section class="sec whyv">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Why Vanagaram?</span><h2>A smart address in fast-growing West Chennai</h2>
+      <p>Connectivity, employment and infrastructure all converging around Vanagaram.</p></div>
+    <div class="whyv-grid">
+      <div class="wv"><div class="big">900<small> m</small></div><h3>Arterial access</h3><p>Direct to Poonamallee High Road, linking Koyambedu, the airport corridor and the rest of Chennai.</p></div>
+      <div class="wv"><div class="big">2.2<small> km</small></div><h3>Metro at hand</h3><p>Velappanchavadi Metro nearby, with Poonamallee Metro and the Maduravoyal flyover minutes away.</p></div>
+      <div class="wv"><div class="big">IT &amp; jobs</div><h3>Employment hubs</h3><p>Porur's DLF, L&amp;T &amp; RMZ IT corridors and Ambattur Industrial Estate are a short drive away.</p></div>
+      <div class="wv"><div class="big">133<small> km</small></div><h3>Future growth</h3><p>The upcoming Chennai Peripheral Ring Road is set to lift connectivity and values across the belt.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT THE DEVELOPER ===== -->
+<section class="sec dev">
+  <div class="wrap">
+    <div class="dev-wrap">
+      <div class="dev-copy">
+        <span class="eyebrow">About Radiance — Built on Trust</span>
+        <h2>An engineering-first name Chennai trusts</h2>
+        <p>With an engineering legacy spanning 77+ years and headquartered in Chennai, Radiance brings an "engineering-first" approach to every home — safe, secure and built to endure, backed by 50,000+ quality checks and dedicated on-site quality labs.</p>
+        <p>With a strong commitment to green architecture, IGBC certification and long-term asset value, Radiance delivers homes ahead of schedule — and keeps customers informed through its Digital Passport platform.</p>
+        <div class="dev-tags">
+          <span class="tg">IGBC Certified</span><span class="tg">4.2★ Google-rated developer</span>
+          <span class="tg">Ahead of the clock, every time</span><span class="tg">50,000+ quality checks</span>
+        </div>
+      </div>
+      <div class="dev-stats">
+        <div class="ds"><b>77+</b><span>Years of expertise</span></div>
+        <div class="ds"><b>7M+</b><span>Sq ft delivered</span></div>
+        <div class="ds"><b>44+</b><span>Landmark projects</span></div>
+        <div class="ds"><b>7K+</b><span>Happy families</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL LEAD ===== -->
+<section class="sec final">
+  <div class="bloom" style="top:-40px;right:-30px"><svg viewBox="0 0 100 100"><use href="#blossom"/></svg></div>
+  <div class="wrap">
+    <div class="final-wrap">
+      <div class="final-copy">
+        <span class="eyebrow">Before You Visit</span>
+        <h2>Get the complete price sheet</h2>
+        <ul>
+          <li><span class="tk">✓</span> Tower-wise &amp; configuration-wise price list</li>
+          <li><span class="tk">✓</span> 2 / 3 / 4 BHK floor plans &amp; master plan</li>
+          <li><span class="tk">✓</span> Launch-price &amp; payment-plan details</li>
+          <li><span class="tk">✓</span> Full 39 amenities &amp; clubhouse layout</li>
+        </ul>
+        <div class="trust">
+          <div class="t"><b>CMDA</b><span>Approved</span></div>
+          <div class="t"><b>77+ yrs</b><span>Radiance legacy</span></div>
+          <div class="t"><b>₹75 L*</b><span>Starting price</span></div>
+        </div>
+      </div>
+      <div class="lead-card">
+        <form id="final-form" class="lead-form" novalidate>
+          <h3>Unlock price &amp; floor plans</h3>
+          <p class="lc-sub">Share your details and we'll send everything across.</p>
+          <div class="field"><label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
+          <p class="err" data-for="f-name">Please enter your name.</p>
+          <div class="field"><label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required /></div>
+          <p class="err" data-for="f-phone">Please enter a valid 10-digit mobile number.</p>
+          <div class="field"><label for="f-email">Email (optional)</label>
+            <input id="f-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" /></div>
+          <label class="consent"><input type="checkbox" name="consent" required />
+            <span>I agree to be contacted about Radiance Everbloom and accept the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          <p class="err" data-for="consent">Please tick the consent box to continue.</p>
+          <button type="submit" class="btn btn-magenta btn-block">Send Me the Price Sheet →</button>
+          <p class="form-note" id="final-note"></p>
+        </form>
+        <div class="ok-msg" id="final-ok"><div class="ok-ic">🌸</div><h3>Thank you!</h3><p>Our team will be in touch shortly with your price sheet and floor plans.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fcols">
+      <div><h4>Radiance Everbloom</h4>
+        <p>Premium low-rise 2, 3 &amp; 4 BHK apartments near Vanagaram (Noombal), West Chennai. From the house of Radiance. CMDA approved.</p>
+        <p style="margin-top:10px"><a href="https://maps.app.goo.gl/YSP3tjFXsEjMVUK77" target="_blank" rel="noopener" style="color:var(--amber)">📍 View on Google Maps →</a></p></div>
+      <div><h4>Quick Links</h4><div class="flinks">
+        <a href="#lead">Enquire</a><a class="js-plan" data-plan="all" href="#lead">Floor Plans</a><a href="#privacy">Privacy Policy</a></div></div>
+      <div><h4>Contact</h4><div class="flinks">
+        <a id="foot-call" href="#lead">Call Sales Team</a><a id="foot-wa" href="#lead">WhatsApp Us</a></div></div>
+    </div>
+    <div class="disc" id="privacy">
+      <p><strong>Disclaimer:</strong> This is an authorized channel partner's marketing website and is not the official website of the developer. All images are artist's impressions / CGI and are indicative only. Prices, areas, configurations, amenities and availability are subject to change at the developer's discretion and are confirmed only on the official cost sheet and agreement. This website does not constitute an offer or contract.</p>
+      <p style="margin-top:10px">Project RERA: <span class="rera-foot">TNRERA/2/BLG/0397/2026</span>. By submitting your details you consent to being contacted by <span class="cp-name">the authorized channel partner</span> about Radiance Everbloom; your information is used only for this enquiry. See our <a href="#privacy" style="color:var(--amber)">Privacy Policy</a>.</p>
+      <p style="margin-top:10px">Digital marketing partner: IamHere Software Labs. © <span id="yr"></span> All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mcta"><a class="m-call js-call" href="#lead">📞 Call</a><a class="m-enq js-cta" data-src="mobile-cta" href="#lead">Enquire Now</a></div>
+<a class="wa" id="wa-float" href="#lead" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.5-1.2-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.3.5c-.1.2-.3.3-.1.6.1.2.6 1 1.3 1.6.9.8 1.6 1 1.8 1.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.6-.1 1.3z"/></svg></a>
+
+<script>
+/* ========== CONFIG — set before go-live. Nothing fires until filled. ========== */
+const CONFIG = {
+  LEAD_ENDPOINT: "",            // Leadrat / CAPI / Pabbly webhook. Empty = demo (no network call)
+  PHONE: "",                    // tel: links, e.g. "+919000000000"
+  WHATSAPP: "",                 // digits with country code, e.g. "919000000000"
+  WHATSAPP_MSG: "Hi, I'm interested in Radiance Everbloom, Vanagaram. Please share the price sheet.",
+  CHANNEL_PARTNER_NAME: "the authorized channel partner", // legal name for consent/notice line
+  RERA_NUMBER: "TNRERA/2/BLG/0397/2026",
+  GTM_ID: "",                   // e.g. "GTM-XXXXXXX" (loads only if set)
+  PROJECT: "Radiance Everbloom"
+};
+
+(function(){ if(!CONFIG.GTM_ID) return; window.dataLayer=window.dataLayer||[];
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+   var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',CONFIG.GTM_ID);})();
+function track(ev,data){ if(window.dataLayer) window.dataLayer.push(Object.assign({event:ev},data||{})); }
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+if(CONFIG.RERA_NUMBER){document.getElementById('rera-no').textContent=CONFIG.RERA_NUMBER;document.querySelectorAll('.rera-foot').forEach(e=>e.textContent=CONFIG.RERA_NUMBER);}
+document.querySelectorAll('.cp-name').forEach(e=>e.textContent=CONFIG.CHANNEL_PARTNER_NAME);
+
+function setCallLinks(){ if(CONFIG.PHONE){document.querySelectorAll('#hdr-call,#foot-call,.m-call,.js-call').forEach(a=>{a.setAttribute('href','tel:'+CONFIG.PHONE);a.classList.remove('js-cta');});}}
+function setWhatsApp(){ const wa=CONFIG.WHATSAPP?'https://wa.me/'+CONFIG.WHATSAPP+'?text='+encodeURIComponent(CONFIG.WHATSAPP_MSG):null;
+  ['wa-float','foot-wa'].forEach(id=>{const el=document.getElementById(id);if(el&&wa){el.setAttribute('href',wa);el.setAttribute('target','_blank');}});}
+setCallLinks(); setWhatsApp();
+
+function scrollToForm(){document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'center'});const n=document.getElementById('h-name');if(n)setTimeout(()=>n.focus(),500);}
+document.querySelectorAll('.js-cta,.js-plan').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();track('cta_click',{source:b.dataset.src||b.dataset.plan||'generic'});scrollToForm();}));
+document.querySelectorAll('.js-call').forEach(b=>{if(!CONFIG.PHONE)b.addEventListener('click',e=>{e.preventDefault();scrollToForm();});});
+
+/* location tabs (distances from brochure) */
+const LOC={
+  connectivity:[['Poonamallee High Road','900 m'],['Velappanchavadi Metro','2.2 km'],['Porur Toll','2.3 km'],['Maduravoyal Flyover','2.7 km'],['Poonamallee Metro','5.8 km'],['CMBT / Koyambedu','~7 km']],
+  education:[['SV High School (CBSE)','~1 km'],['Adithya International School','~2 km'],['Vandanta / St. John’s School','~2 km'],['Saveetha Dental College','~3 km'],['MGR University','~3 km']],
+  healthcare:[['Sri Ramachandra Hospital','2.4 km'],['Aravind Eye Hospital','~3 km'],['SIMS Hospital','~5 km'],['Apollo / Mehtha Hospital','~4 km'],['ACS Medical College','~3 km']],
+  work:[['Porur IT corridor (DLF, L&T, RMZ)','~6 km'],['Ambattur Industrial Estate','~8 km'],['VR Mall / Nexus Vijaya Mall','~5 km'],['AGS / GK Cinemas','~4 km'],['Dmart, Reliance Digital, Saravana','< 3 km']]
+};
+function renderLoc(tab){document.getElementById('loc-list').innerHTML=LOC[tab].map(r=>`<div class="loc-row"><span>${r[0]}</span><span class="dist">${r[1]}</span></div>`).join('');}
+document.querySelectorAll('#loc-tabs .tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('#loc-tabs .tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderLoc(t.dataset.tab);}));
+renderLoc('connectivity');
+
+/* gallery horizontal scroller */
+const gg=document.getElementById('gal-grid');
+function galScroll(dir){const c=gg.querySelector('.gal');const step=c?c.getBoundingClientRect().width+16:320;gg.scrollBy({left:dir*step,behavior:'smooth'});}
+document.getElementById('gal-prev').addEventListener('click',()=>galScroll(-1));
+document.getElementById('gal-next').addEventListener('click',()=>galScroll(1));
+gg.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();galScroll(-1);}else if(e.key==='ArrowRight'){e.preventDefault();galScroll(1);}});
+
+/* lead forms — no junk-lead filters; consent required */
+function clearErrs(f){f.querySelectorAll('.err').forEach(e=>e.style.display='none');}
+function showErr(f,field){const e=f.parentElement.querySelector('.err[data-for="'+field+'"]')||f.querySelector('.err[data-for="'+field+'"]');if(e)e.style.display='block';}
+function handleForm(formId,okId,noteId){
+  const form=document.getElementById(formId); if(!form)return;
+  const note=document.getElementById(noteId); if(note)note.textContent='By submitting, you agree to be contacted by '+CONFIG.CHANNEL_PARTNER_NAME+' about '+CONFIG.PROJECT+'.';
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); clearErrs(form);
+    const data=Object.fromEntries(new FormData(form).entries()); let valid=true;
+    if(!data.name||!data.name.trim()){showErr(form,form.querySelector('[name=name]').id);valid=false;}
+    const digits=(data.phone||'').replace(/\D/g,''); if(digits.length<10){showErr(form,form.querySelector('[name=phone]').id);valid=false;}
+    if(!form.querySelector('[name=consent]').checked){showErr(form,'consent');valid=false;}
+    if(!valid)return;
+    const payload={project:CONFIG.PROJECT,name:data.name.trim(),phone:digits,email:data.email||'',configuration:data.configuration||'',consent:true,source:formId,page:location.href,ts:new Date().toISOString()};
+    const btn=form.querySelector('button[type=submit]');const old=btn.textContent;btn.textContent='Sending…';btn.disabled=true;
+    try{ if(CONFIG.LEAD_ENDPOINT){await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+      track('lead_submit',{source:formId}); form.style.display='none'; document.getElementById(okId).style.display='block';
+    }catch(err){btn.textContent=old;btn.disabled=false; if(note)note.textContent='Something went wrong. Please call our sales team or try again.';}
+  });
+}
+handleForm('hero-form','hero-ok','hero-note');
+handleForm('final-form','final-ok','final-note');
+</script>
+</body>
+</html>
