@@ -648,7 +648,7 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
     </div>
     <div class="disc" id="privacy">
       <p><strong>Disclaimer:</strong> This is an authorized channel partner's marketing website and is not the official website of the developer. All images are artist's impressions / CGI and are indicative only. Prices, areas, configurations, amenities and availability are subject to change at the developer's discretion and are confirmed only on the official cost sheet and agreement. This website does not constitute an offer or contract.</p>
-      <p style="margin-top:10px">Project RERA: <span class="rera-foot">TNRERA/2/BLG/0397/2026</span>. By submitting your details you consent to being contacted by <span class="cp-name">the authorized channel partner</span> about Radiance Everbloom; your information is used only for this enquiry. See our <a href="#privacy" style="color:var(--amber)">Privacy Policy</a>.</p>
+      <p style="margin-top:10px">Project RERA: <span class="rera-foot">TNRERA/2/BLG/0397/2026</span> &nbsp;·&nbsp; Agent RERA: <span class="agent-rera-foot">TNRERA/AI/0038/2024</span>. By submitting your details you consent to being contacted by <span class="cp-name">the authorized channel partner</span> about Radiance Everbloom; your information is used only for this enquiry. See our <a href="#privacy" style="color:var(--amber)">Privacy Policy</a>.</p>
       <p style="margin-top:10px">Digital marketing partner: IamHere Software Labs. © <span id="yr"></span> All rights reserved.</p>
     </div>
   </div>
@@ -666,6 +666,7 @@ const CONFIG = {
   WHATSAPP_MSG: "Hi, I'm interested in Radiance Everbloom, Vanagaram. Please share the price sheet.",
   CHANNEL_PARTNER_NAME: "the authorized channel partner", // legal name for consent/notice line
   RERA_NUMBER: "TNRERA/2/BLG/0397/2026",
+  AGENT_RERA_NUMBER: "TNRERA/AI/0038/2024",
   GTM_ID: "",                   // e.g. "GTM-XXXXXXX" (loads only if set)
   PROJECT: "Radiance Everbloom"
 };
@@ -677,6 +678,7 @@ function track(ev,data){ if(window.dataLayer) window.dataLayer.push(Object.assig
 
 document.getElementById('yr').textContent=new Date().getFullYear();
 if(CONFIG.RERA_NUMBER){document.getElementById('rera-no').textContent=CONFIG.RERA_NUMBER;document.querySelectorAll('.rera-foot').forEach(e=>e.textContent=CONFIG.RERA_NUMBER);}
+if(CONFIG.AGENT_RERA_NUMBER){document.querySelectorAll('.agent-rera-foot').forEach(e=>e.textContent=CONFIG.AGENT_RERA_NUMBER);}
 document.querySelectorAll('.cp-name').forEach(e=>e.textContent=CONFIG.CHANNEL_PARTNER_NAME);
 
 function setCallLinks(){ if(CONFIG.PHONE){document.querySelectorAll('#hdr-call,#foot-call,.m-call,.js-call').forEach(a=>{a.setAttribute('href','tel:'+CONFIG.PHONE);a.classList.remove('js-cta');});}}
