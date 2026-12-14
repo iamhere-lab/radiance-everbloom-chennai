@@ -104,8 +104,13 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);b
 .field input,.field select{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:.92rem;background:#fdfafc;transition:.2s}
 .field input:focus,.field select:focus{outline:0;border-color:var(--magenta);background:#fff}
 .phone-row{display:flex;gap:8px}
-.phone-row .cc-select{flex:none;width:auto;min-width:98px;padding-right:8px}
-.phone-row input{flex:1;min-width:0}
+.phone-row>input{flex:1;min-width:0}
+.cc-wrap{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:10px;background:#fdfafc;padding:0 4px 0 10px;transition:.2s}
+.cc-wrap:focus-within{border-color:var(--magenta);background:#fff}
+.cc-flag{flex:none;width:22px;height:15px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);display:block;background:#eee}
+.cc-flag svg{width:100%;height:100%;display:block}
+.cc-wrap .cc-select{border:0;background:transparent;width:auto;padding:11px 2px;font-weight:600;color:var(--navy);cursor:pointer}
+.cc-wrap .cc-select:focus{outline:0}
 .consent{display:flex;gap:9px;align-items:flex-start;margin:4px 0 14px;font-size:.72rem;color:var(--muted);line-height:1.45}
 .consent input{margin-top:3px;flex:none;width:15px;height:15px;accent-color:var(--magenta)}
 .consent a{color:var(--magenta);text-decoration:underline}
@@ -356,19 +361,22 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
         <p class="err" data-for="h-name">Please enter your name.</p>
         <div class="field"><label for="h-phone">Phone number</label>
           <div class="phone-row">
-            <select id="h-cc" name="cc" class="cc-select" aria-label="Country code">
-              <option value="91" selected>🇮🇳 +91</option>
-              <option value="971">🇦🇪 +971</option>
-              <option value="968">🇴🇲 +968</option>
-              <option value="966">🇸🇦 +966</option>
-              <option value="974">🇶🇦 +974</option>
-              <option value="965">🇰🇼 +965</option>
-              <option value="65">🇸🇬 +65</option>
-              <option value="60">🇲🇾 +60</option>
-              <option value="1">🇺🇸 +1</option>
-              <option value="44">🇬🇧 +44</option>
-              <option value="61">🇦🇺 +61</option>
-            </select>
+            <div class="cc-wrap">
+              <span class="cc-flag" id="h-flag"></span>
+              <select id="h-cc" name="cc" class="cc-select" aria-label="Country code">
+                <option value="91" selected>+91</option>
+                <option value="971">+971</option>
+                <option value="968">+968</option>
+                <option value="966">+966</option>
+                <option value="974">+974</option>
+                <option value="965">+965</option>
+                <option value="65">+65</option>
+                <option value="60">+60</option>
+                <option value="1">+1</option>
+                <option value="44">+44</option>
+                <option value="61">+61</option>
+              </select>
+            </div>
             <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
           </div></div>
         <p class="err" data-for="h-phone">Please enter a valid 10-digit mobile number.</p>
@@ -593,19 +601,22 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
           <p class="err" data-for="f-name">Please enter your name.</p>
           <div class="field"><label for="f-phone">Phone number</label>
             <div class="phone-row">
-              <select id="f-cc" name="cc" class="cc-select" aria-label="Country code">
-                <option value="91" selected>🇮🇳 +91</option>
-                <option value="971">🇦🇪 +971</option>
-                <option value="968">🇴🇲 +968</option>
-                <option value="966">🇸🇦 +966</option>
-                <option value="974">🇶🇦 +974</option>
-                <option value="965">🇰🇼 +965</option>
-                <option value="65">🇸🇬 +65</option>
-                <option value="60">🇲🇾 +60</option>
-                <option value="1">🇺🇸 +1</option>
-                <option value="44">🇬🇧 +44</option>
-                <option value="61">🇦🇺 +61</option>
-              </select>
+              <div class="cc-wrap">
+                <span class="cc-flag" id="f-flag"></span>
+                <select id="f-cc" name="cc" class="cc-select" aria-label="Country code">
+                  <option value="91" selected>+91</option>
+                  <option value="971">+971</option>
+                  <option value="968">+968</option>
+                  <option value="966">+966</option>
+                  <option value="974">+974</option>
+                  <option value="965">+965</option>
+                  <option value="65">+65</option>
+                  <option value="60">+60</option>
+                  <option value="1">+1</option>
+                  <option value="44">+44</option>
+                  <option value="61">+61</option>
+                </select>
+              </div>
               <input id="f-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
             </div></div>
           <p class="err" data-for="f-phone">Please enter a valid 10-digit mobile number.</p>
@@ -708,6 +719,22 @@ function validPhone(cc,d){
 }
 /* restrict phone fields to digits as the user types */
 document.querySelectorAll('.lead-form input[name=phone]').forEach(i=>i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(0,15);}));
+
+/* country-code flags (inline SVG so they render on every device, not just where emoji flags work) */
+const FLAGS={
+  '91':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="20" height="4.67" fill="#FF9933"/><rect y="9.33" width="20" height="4.67" fill="#138808"/><circle cx="10" cy="7" r="1.5" fill="none" stroke="#000080" stroke-width=".5"/></svg>',
+  '971':'<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#00843D"/><rect y="4.67" width="20" height="4.66" fill="#fff"/><rect y="9.33" width="20" height="4.67" fill="#000"/><rect width="5" height="14" fill="#F00"/></svg>',
+  '968':'<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#fff"/><rect y="4.67" width="20" height="4.66" fill="#D22630"/><rect y="9.33" width="20" height="4.67" fill="#008000"/><rect width="5.5" height="14" fill="#D22630"/></svg>',
+  '966':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#006C35"/><rect x="3" y="6.3" width="14" height="1.4" fill="#fff"/></svg>',
+  '974':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#8A1538"/><rect width="7" height="14" fill="#fff"/></svg>',
+  '965':'<svg viewBox="0 0 20 14"><rect width="20" height="4.67" fill="#007A3D"/><rect y="4.67" width="20" height="4.66" fill="#fff"/><rect y="9.33" width="20" height="4.67" fill="#CE1126"/><path d="M0 0 L5 4.67 L5 9.33 L0 14Z" fill="#000"/></svg>',
+  '65':'<svg viewBox="0 0 20 14"><rect width="20" height="7" fill="#EF3340"/><rect y="7" width="20" height="7" fill="#fff"/><circle cx="4.2" cy="3.5" r="2.1" fill="#fff"/><circle cx="5.1" cy="3.5" r="2.1" fill="#EF3340"/></svg>',
+  '60':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#CC0001"/><rect y="2" width="20" height="2" fill="#fff"/><rect y="6" width="20" height="2" fill="#fff"/><rect y="10" width="20" height="2" fill="#fff"/><rect width="10" height="8" fill="#010066"/></svg>',
+  '1':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#fff"/><rect width="20" height="2" fill="#B22234"/><rect y="4" width="20" height="2" fill="#B22234"/><rect y="8" width="20" height="2" fill="#B22234"/><rect y="12" width="20" height="2" fill="#B22234"/><rect width="9" height="8" fill="#3C3B6E"/></svg>',
+  '44':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><path d="M0 0 L20 14 M20 0 L0 14" stroke="#fff" stroke-width="2.6"/><path d="M0 0 L20 14 M20 0 L0 14" stroke="#C8102E" stroke-width="1"/><path d="M10 0 V14 M0 7 H20" stroke="#fff" stroke-width="4"/><path d="M10 0 V14 M0 7 H20" stroke="#C8102E" stroke-width="2"/></svg>',
+  '61':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><path d="M0 0 L10 7 M10 0 L0 7" stroke="#fff" stroke-width="1.3"/><path d="M5 0 V7 M0 3.5 H10" stroke="#fff" stroke-width="2"/><path d="M5 0 V7 M0 3.5 H10" stroke="#C8102E" stroke-width="1"/><circle cx="15" cy="10" r="1.1" fill="#fff"/></svg>'
+};
+['h','f'].forEach(p=>{const s=document.getElementById(p+'-cc'),fl=document.getElementById(p+'-flag');if(s&&fl){const u=()=>{fl.innerHTML=FLAGS[s.value]||FLAGS['91'];};u();s.addEventListener('change',u);}});
 function handleForm(formId,okId,noteId){
   const form=document.getElementById(formId); if(!form)return;
   const note=document.getElementById(noteId); if(note)note.textContent='By submitting, you agree to be contacted by '+CONFIG.CHANNEL_PARTNER_NAME+' about '+CONFIG.PROJECT+'.';
