@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<!-- Google Tag Manager -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MQC8P6TW');
+window.__gtmLoaded=true;</script>
+<!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#d6006e" />
 <title>Radiance Everbloom, Noombal, Chennai</title>
@@ -279,6 +284,9 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQC8P6TW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <a class="skip" href="#lead">Skip to enquiry form</a>
 
 <!-- blossom + emblem SVG templates -->
@@ -667,11 +675,11 @@ const CONFIG = {
   CHANNEL_PARTNER_NAME: "the authorized channel partner", // legal name for consent/notice line
   RERA_NUMBER: "TNRERA/2/BLG/0397/2026",
   AGENT_RERA_NUMBER: "TNRERA/AI/0038/2024",
-  GTM_ID: "",                   // e.g. "GTM-XXXXXXX" (loads only if set)
+  GTM_ID: "GTM-MQC8P6TW",       // loaded in <head>; the loader below skips if already loaded
   PROJECT: "Radiance Everbloom"
 };
 
-(function(){ if(!CONFIG.GTM_ID) return; window.dataLayer=window.dataLayer||[];
+(function(){ if(!CONFIG.GTM_ID || window.__gtmLoaded) return; window.dataLayer=window.dataLayer||[];
   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
    var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',CONFIG.GTM_ID);})();
 function track(ev,data){ if(window.dataLayer) window.dataLayer.push(Object.assign({event:ev},data||{})); }
