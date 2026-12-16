@@ -668,7 +668,7 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
 <script>
 /* ========== CONFIG: set before go-live. Nothing fires until filled. ========== */
 const CONFIG = {
-  LEAD_ENDPOINT: "",            // Leadrat / CAPI / Pabbly webhook. Empty = demo (no network call)
+  LEAD_ENDPOINT: "https://connect.pabbly.com/webhook-listener/webhook/IjU3NjUwNTY1MDYzNTA0MzY1MjZjNTUzNyI_3D_pc/IjU3NjcwNTZhMDYzNTA0MzU1MjY1NTUzNTUxMzci_pc", // Pabbly webhook. Empty = demo (no network call)
   PHONE: "+919845966334",       // tel: links, e.g. "+919000000000"
   WHATSAPP: "919845966334",     // digits with country code, e.g. "919000000000"
   WHATSAPP_MSG: "Hi, I'm interested in Radiance Everbloom, Vanagaram. Please share the price sheet.",
@@ -745,6 +745,12 @@ const FLAGS={
   '61':'<svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#012169"/><path d="M0 0 L10 7 M10 0 L0 7" stroke="#fff" stroke-width="1.3"/><path d="M5 0 V7 M0 3.5 H10" stroke="#fff" stroke-width="2"/><path d="M5 0 V7 M0 3.5 H10" stroke="#C8102E" stroke-width="1"/><circle cx="15" cy="10" r="1.1" fill="#fff"/></svg>'
 };
 ['h','f'].forEach(p=>{const s=document.getElementById(p+'-cc'),fl=document.getElementById(p+'-flag');if(s&&fl){const u=()=>{fl.innerHTML=FLAGS[s.value]||FLAGS['91'];};u();s.addEventListener('change',u);}});
+/* ad attribution: keep the first-touch UTM / click IDs for the session so they travel with the lead */
+const ATTRIBUTION=(function(){const keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','matchtype','device','gclid','gbraid','wbraid','loc','cfg','type','seg','ag'];
+  let saved={}; try{saved=JSON.parse(sessionStorage.getItem('evb_attr')||'{}');}catch(e){}
+  const p=new URLSearchParams(location.search); const now={}; keys.forEach(k=>{if(p.get(k))now[k]=p.get(k);});
+  const a=Object.keys(saved).length?saved:now; a.landing_page=a.landing_page||location.href; a.referrer=a.referrer||document.referrer||'';
+  try{sessionStorage.setItem('evb_attr',JSON.stringify(a));}catch(e){} return a;})();
 function handleForm(formId,okId,noteId){
   const form=document.getElementById(formId); if(!form)return;
   const note=document.getElementById(noteId); if(note)note.textContent='By submitting, you agree to be contacted by '+CONFIG.CHANNEL_PARTNER_NAME+' about '+CONFIG.PROJECT+'.';
@@ -758,7 +764,10 @@ function handleForm(formId,okId,noteId){
     if(!valid)return;
     const payload={project:CONFIG.PROJECT,name:data.name.trim(),country_code:'+'+cc,phone:'+'+cc+digits,phone_local:digits,email:data.email||'',configuration:data.configuration||'',consent:true,source:formId,page:location.href,ts:new Date().toISOString()};
     const btn=form.querySelector('button[type=submit]');const old=btn.textContent;btn.textContent='Sending…';btn.disabled=true;
-    try{ if(CONFIG.LEAD_ENDPOINT){await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+    Object.assign(payload,ATTRIBUTION);
+    try{ if(CONFIG.LEAD_ENDPOINT){ /* form-encoded + no-cors: a "simple" request, so the browser never blocks it on CORS */
+        const body=new URLSearchParams(); Object.keys(payload).forEach(k=>body.append(k,payload[k]==null?'':String(payload[k])));
+        await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body});}
       track('lead_submit',{source:formId}); form.style.display='none'; document.getElementById(okId).style.display='block';
     }catch(err){btn.textContent=old;btn.disabled=false; if(note)note.textContent='Something went wrong. Please call our sales team or try again.';}
   });
