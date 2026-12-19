@@ -133,7 +133,7 @@ function sendLead_(apiKey, payload) {
       method: 'post',
       contentType: 'application/json',
       headers: { 'API-Key': apiKey },
-      payload: JSON.stringify(payload),
+      payload: JSON.stringify([payload]), // LeadRat expects a list of leads
       muteHttpExceptions: true
     });
     const code = res.getResponseCode();
