@@ -12,7 +12,7 @@
  *   2. Run `installTrigger` once and allow the permissions.
  *   3. Optional: run `syncLeadsToLeadRat` by hand to push existing rows now.
  *
- * Rows whose Name starts with "TEST" are marked SKIPPED_TEST and never sent.
+ * Rows whose Name starts with "TEST - " are marked SKIPPED_TEST and never sent.
  * To retry a failed row, clear its `leadrat_status` cell.
  */
 
@@ -61,7 +61,7 @@ function syncLeadsToLeadRat() {
       const statusCell = sheet.getRange(r + 1, col['leadrat_status'] + 1);
       const respCell = sheet.getRange(r + 1, col['leadrat_response'] + 1);
 
-      if (/^test\b/i.test(name)) { statusCell.setValue('SKIPPED_TEST'); continue; }
+      if (/^TEST - /.test(name)) { statusCell.setValue('SKIPPED_TEST'); continue; }
       const ph = splitPhone_(phone);
       if (!ph) { statusCell.setValue('SKIPPED_NO_PHONE'); respCell.setValue('Phone: ' + phone); continue; }
 
