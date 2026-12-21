@@ -676,6 +676,7 @@ const CONFIG = {
   RERA_NUMBER: "TNRERA/2/BLG/0397/2026",
   AGENT_RERA_NUMBER: "TNRERA/AI/0038/2024",
   GTM_ID: "GTM-MQC8P6TW",       // loaded in <head>; the loader below skips if already loaded
+  THANK_YOU_URL: "thank-you/",  // page shown after a successful enquiry; the Google Ads conversion fires there
   PROJECT: "Radiance Everbloom"
 };
 
@@ -769,6 +770,10 @@ function handleForm(formId,okId,noteId){
         const body=new URLSearchParams(); Object.keys(payload).forEach(k=>body.append(k,payload[k]==null?'':String(payload[k])));
         await fetch(CONFIG.LEAD_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body});}
       track('lead_submit',{source:formId}); form.style.display='none'; document.getElementById(okId).style.display='block';
+      if(CONFIG.THANK_YOU_URL){ try{sessionStorage.setItem('evb_lead_ok',String(Date.now()));}catch(e){}
+        /* carry the ad click ids so the conversion can be matched even if cookies are restricted */
+        const q=new URLSearchParams(); ['gclid','gbraid','wbraid'].forEach(k=>{ if(ATTRIBUTION[k]) q.set(k,ATTRIBUTION[k]); });
+        const u=new URL(CONFIG.THANK_YOU_URL,location.href); u.search=q.toString(); window.location.assign(u.href); }
     }catch(err){btn.textContent=old;btn.disabled=false; if(note)note.textContent='Something went wrong. Please call our sales team or try again.';}
   });
 }
