@@ -346,8 +346,50 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Premium low-rise living at <span class="accent">Vanagaram</span>, Chennai</h1>
-      <p class="sub">2, 3 &amp; 4 BHK homes across 6.21 acres, just 900 m off Poonamallee High Road, in fast-growing West Chennai. From the house of Radiance.</p>
+      <h1 id="hero-h1">Premium low-rise living at <span class="accent">Vanagaram</span>, Chennai</h1>
+      <p class="sub" id="hero-sub">2, 3 &amp; 4 BHK homes across 6.21 acres, just 900 m off Poonamallee High Road, in fast-growing West Chennai. From the house of Radiance.</p>
+      <script>
+      /* The hero follows the ad the visitor clicked. Ad links pass loc (searched area), cfg (2bhk / 3bhk / 4bhk)
+         and type (flats / apartments). Only the fixed values below are recognised; anything else keeps the
+         default heading above. Distances, sizes and prices are the same figures used elsewhere on this page. */
+      (function(){
+        try{
+          var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+          var q=new URLSearchParams(location.search), saved={};
+          try{ saved=JSON.parse(sessionStorage.getItem('evb_attr')||'{}')||{}; }catch(e){}
+          /* values in this page's own link win; the saved ones only apply when the link carries none (for example on coming back to the page) */
+          var inUrl=!!(q.get('loc')||q.get('cfg')||q.get('type'));
+          var val=function(k){ var v=inUrl?q.get(k):(has(saved,k)?saved[k]:''); return String(v||'').toLowerCase().trim(); };
+          var LOC={
+            'vanagaram':{prep:'in',name:'Vanagaram',tail:', Chennai',where:'At Noombal, Vanagaram, just 900 m off Poonamallee High Road.'},
+            'noombal':{prep:'in',name:'Noombal',tail:', Chennai',where:'In Noombal, near Vanagaram, just 900 m off Poonamallee High Road.'},
+            'maduravoyal':{prep:'near',name:'Maduravoyal',tail:', Chennai',where:'At Noombal, Vanagaram, 2.7 km from Maduravoyal Flyover.'},
+            'velappanchavadi':{prep:'near',name:'Velappanchavadi',tail:', Chennai',where:'At Noombal, Vanagaram, 2.2 km from Velappanchavadi Metro.'},
+            'porur':{prep:'near',name:'Porur',tail:', Chennai',where:'At Noombal, Vanagaram, with Porur within easy reach.'},
+            'poonamallee':{prep:'off',name:'Poonamallee High Road',tail:', Chennai',where:'At Noombal, Vanagaram, 900 m off Poonamallee High Road and 5.8 km from Poonamallee Metro.'},
+            'west-chennai':{prep:'in',name:'West Chennai',tail:'',where:'At Noombal, near Vanagaram, just 900 m off Poonamallee High Road in fast-growing West Chennai.'}
+          };
+          var CFG={
+            '2bhk':{noun:'2 BHK apartments',what:'2 BHK homes of 939 to 1,145 sq ft across 6.21 acres.'},
+            '3bhk':{noun:'3 BHK apartments',what:'3 BHK homes of 1,371 to 1,734 sq ft in 2T and 3T layouts, from \u20b91.26 Cr*.'},
+            '4bhk':{noun:'4 BHK apartments',what:'4 BHK homes of 2,136 to 2,147 sq ft, only 18 in the project, from \u20b91.98 Cr*.'}
+          };
+          var TYPE={'flats':'flats','apartments':'apartments'};
+          var loc=val('loc'), cfg=val('cfg'), type=val('type');
+          var L=has(LOC,loc)?LOC[loc]:null, C=has(CFG,cfg)?CFG[cfg]:null, T=has(TYPE,type)?TYPE[type]:null;
+          if(!L && !C && !T) return;
+          var h=document.getElementById('hero-h1'), sub=document.getElementById('hero-sub');
+          if(!h || !sub) return;
+          var noun=C?C.noun:(T||'living');
+          var place=L||{prep:(noun==='living'?'at':'in'),name:'Vanagaram',tail:', Chennai',where:'At Noombal, near Vanagaram, just 900 m off Poonamallee High Road in fast-growing West Chennai.'};
+          var prep=(noun==='living' && place.name==='Vanagaram')?'at':place.prep;
+          h.textContent='Premium low-rise '+noun+' '+prep+' ';
+          var accent=document.createElement('span'); accent.className='accent'; accent.textContent=place.name; h.appendChild(accent);
+          if(place.tail) h.appendChild(document.createTextNode(place.tail));
+          sub.textContent=place.where+' '+(C?C.what:'2, 3 & 4 BHK homes across 6.21 acres.')+' From the house of Radiance.';
+        }catch(e){}
+      })();
+      </script>
       <div class="price-row">
         <div class="price"><small>Starting From</small>₹87 L<span style="font-size:1rem">*</span></div>
         <div class="sqrange">2, 3 &amp; 4 BHK · 939 – 2,147 sq ft<br>40% open space</div>
