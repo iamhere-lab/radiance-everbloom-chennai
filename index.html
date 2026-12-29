@@ -10,7 +10,7 @@ window.__gtmLoaded=true;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#d6006e" />
 <title>Radiance Everbloom, Noombal, Chennai</title>
-<meta name="claude:search" content="Lead-generation landing page for Radiance Everbloom, a premium low-rise residential project of 2, 3 and 4 BHK apartments near Vanagaram (Noombal), West Chennai, by Radiance Realty. A full-width elevation render fills the hero behind the enquiry form, followed by an intro band, highlights, floor plans, gallery, amenities, location, a why-Vanagaram section and an about-developer section. Magenta, navy and gold real-estate microsite built to match the Assetz Niwa & Neo landing-page structure." />
+<meta name="claude:search" content="Lead-generation landing page for Radiance Everbloom, a premium low-rise residential project of 2, 3 and 4 BHK apartments near Vanagaram (Noombal), West Chennai, by Radiance Realty. The first screen is an image slider with a project card over it (key facts, highlights, starting price) and an enquiry form in a panel beside it, followed by an intro band, highlights, floor plans, gallery, amenities, location, a why-Vanagaram section and an about-developer section. Magenta, navy and gold real-estate microsite." />
 <meta name="description" content="Radiance Everbloom offers CMDA-approved premium 2, 3 &amp; 4 BHK low-rise apartments near Vanagaram, West Chennai. 6.21 acres, 460 homes, 39 amenities, a 27,711 sq ft 5-level clubhouse, 100% Vaastu. Starting from ₹87 L." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,28 +78,72 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);b
 .hcall svg{width:18px;height:18px;fill:var(--magenta)}
 @media(max-width:620px){.hcall .lbl{display:none}}
 
-/* ===== HERO (elevation render as background, form overlaid) ===== */
-.hero{position:relative;color:#fff;padding:56px 0 64px;background:var(--navy-deep);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:url('img/podium.jpg') center 30%/cover no-repeat;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:
-  linear-gradient(180deg,rgba(8,20,48,.22) 0%,rgba(8,20,48,.05) 40%,rgba(8,20,48,.55) 100%),
-  linear-gradient(100deg,rgba(8,20,48,.86) 0%,rgba(8,20,48,.56) 45%,rgba(8,20,48,.18) 78%,rgba(8,20,48,0) 100%)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .92fr;gap:46px;align-items:center}
-.hero-copy{text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 2px rgba(0,0,0,.45)}
-.tagline{font-family:'Figtree';font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-size:.78rem;margin-bottom:14px}
-.badges{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
-.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);padding:7px 14px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff}
-.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.25)}
-.hero h1 .accent{color:var(--amber);font-style:italic}
-.hero .sub{color:rgba(255,255,255,.96);margin-top:14px;font-size:1.05rem;max-width:46ch}
-.hero .price-row{display:flex;align-items:baseline;gap:14px;margin-top:22px;flex-wrap:wrap}
-.hero .price{font-family:'Source Serif 4';font-size:2rem;color:#fff;font-weight:700;line-height:1}
-.hero .price small{display:block;font-family:'Figtree';font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:3px}
-.hero .sqrange{color:rgba(255,255,255,.85);font-size:.9rem;border-left:1px solid rgba(255,255,255,.35);padding-left:14px}
-.hero-stats{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
-.hero-stats .hs b{font-family:'Source Serif 4';font-size:1.6rem;font-weight:700;color:#fff;display:block;line-height:1}
-.hero-stats .hs span{font-size:.76rem;color:rgba(255,255,255,.88)}
+/* ===== HERO (image slider with an info card over it, enquiry panel beside it) ===== */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 440px;background:#0b1a3d;color:#fff}
+.hero-media{position:relative;display:flex;align-items:center;min-height:660px;padding:62px clamp(18px,4.2vw,60px) 66px;overflow:hidden;background:#0b1a3d}
+.hero-slides{position:absolute;inset:0}
+.hs-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.1s ease}
+.hs-slide.is-on{opacity:1}
+.hero-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,20,48,.5) 0%,rgba(8,20,48,.14) 58%,rgba(8,20,48,0) 100%)}
+.hero-tag{position:absolute;top:14px;right:14px;z-index:2;background:rgba(8,20,48,.74);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:5px}
+.hero-card{position:relative;z-index:2;width:100%;max-width:500px;padding:7px;border-radius:20px;background:rgba(8,20,48,.5);border:1.5px solid var(--amber)}
+.hero-card-in{border-radius:14px;background:linear-gradient(180deg,rgba(21,48,107,.96),rgba(10,24,58,.97));border:1px solid rgba(255,255,255,.12);padding:40px 28px 28px;text-align:center}
+.hero-badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);z-index:1;display:inline-flex;align-items:center;gap:11px;background:#0b1a3d;border:1.5px solid var(--amber);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:8px 18px;border-radius:999px;white-space:nowrap}
+.hero-badge::before,.hero-badge::after{content:"";width:5px;height:5px;background:var(--amber);transform:rotate(45deg)}
+.hero-name{font-size:clamp(1.9rem,2.9vw,2.4rem);font-weight:700;line-height:1.08;color:#fff}
+.hero-loc{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.hero-loc svg{flex:none;width:17px;height:17px;fill:var(--amber)}
+.hero-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px;border:1px solid rgba(255,255,255,.24);border-radius:10px}
+.hero-facts li{padding:10px 6px}
+.hero-facts li+li{border-left:1px solid rgba(255,255,255,.24)}
+.hero-facts small{display:block;font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.hero-facts b{display:block;margin-top:3px;font-size:.98rem;font-weight:700;color:#fff}
+.hero-points{list-style:none;display:grid;gap:8px;margin-top:14px;text-align:left}
+.hero-points li{position:relative;padding:10px 12px 10px 42px;background:rgba(255,255,255,.08);border-left:2px solid var(--amber);border-radius:6px;font-size:.97rem;line-height:1.35;color:#fff}
+.hero-points li::before{content:"";position:absolute;left:15px;top:50%;width:12px;height:6px;border-left:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:translateY(-75%) rotate(-45deg)}
+.hero-line{margin-top:16px;font-size:1.05rem;line-height:1.4;color:#fff}
+.hero-line .accent{color:var(--amber);font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:600}
+.hero-price-label{margin-top:14px;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.hero-price{font-family:'Source Serif 4',Georgia,serif;font-size:2.5rem;font-weight:700;line-height:1.12;color:#fff}
+.hero-price sup{font-size:1.1rem}
+.hero-price span{margin-left:4px;font-family:'Figtree',system-ui,sans-serif;font-size:.95rem;font-weight:500;color:rgba(255,255,255,.86)}
+.hero-card .btn{margin-top:16px;padding:15px 32px;font-size:1rem}
+.hero-dots{position:absolute;left:0;right:0;bottom:24px;z-index:2;display:flex;justify-content:center;gap:8px}
+.hero-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(255,255,255,.55);cursor:pointer;transition:.3s}
+.hero-dots button.is-on{width:26px;background:#fff}
+.lead-card.hero-form{display:flex;flex-direction:column;justify-content:center;border-radius:0;border:0;border-left:1px solid var(--line);box-shadow:none;padding:36px 34px 28px}
+.hf-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px}
+.hf-brand .emblem{width:50px;height:50px}
+.hf-brand .nm{font-size:1.3rem}
+.hf-desk{display:flex;align-items:center;justify-content:center;gap:11px;font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--navy)}
+.hf-desk::before,.hf-desk::after{content:"";width:5px;height:5px;background:var(--magenta);transform:rotate(45deg)}
+.hero-form h3{margin-top:8px;text-align:center}
+.hero-form .lc-sub{text-align:center}
+.hf-perks{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);text-align:center}
+.hf-perks li{font-size:.76rem;font-weight:700;line-height:1.3;color:var(--navy)}
+.hf-perks svg{display:block;width:22px;height:22px;margin:0 auto 6px;fill:none;stroke:var(--magenta);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:981px){.hf-perks{padding-left:56px;padding-right:56px}}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,1fr) 390px}.lead-card.hero-form{padding:32px 24px 26px}}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-media{min-height:0;justify-content:center;padding:64px 16px 56px}
+  .hero-tag{top:12px;right:12px}
+  .hero-card{max-width:520px}
+  .lead-card.hero-form{border-left:0;padding:30px 18px 28px}
+}
+@media(max-width:480px){
+  .hero-card-in{padding:36px 14px 24px}
+  .hero-name{font-size:1.85rem}
+  .hero-loc{gap:5px;font-size:.64rem;letter-spacing:.1em;white-space:nowrap}
+  .hero-loc svg{width:14px;height:14px}
+  .hero-points li{font-size:.92rem}
+  .hero-facts{grid-template-columns:1fr 1fr 1.3fr}
+  .hero-facts li{padding:9px 4px}
+  .hero-facts b{font-size:.8rem;white-space:nowrap}
+  .hero-facts small{font-size:.56rem;letter-spacing:.08em}
+  .hero-price{font-size:2.2rem}
+}
+@media(max-width:380px){.hero-name{font-size:1.66rem}}
 
 .lead-card{background:#fff;border-radius:18px;padding:26px 24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);border:1px solid var(--line)}
 .lead-card h3{font-size:1.5rem;margin-bottom:2px;color:var(--navy)}
@@ -124,8 +168,8 @@ header.site{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);b
 .ok-msg{display:none;text-align:center;padding:30px 10px}
 .ok-msg .ok-ic{font-size:2.2rem}
 .ok-msg h3{margin:10px 0 6px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:30px}.hero::before{background-position:center}}
-@media(max-width:480px){.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 16px;margin-top:22px}}
+
+
 
 /* ===== INTRO BAND (identity + facts) ===== */
 .identity{background:var(--cream)}
@@ -344,104 +388,147 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
 
 <!-- ===== HERO: elevation render fills the background, form overlaid ===== -->
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-copy">
-      <h1 id="hero-h1">Premium low-rise living at <span class="accent">Vanagaram</span>, Chennai</h1>
-      <p class="sub" id="hero-sub">2, 3 &amp; 4 BHK homes across 6.21 acres, just 900 m off Poonamallee High Road, in fast-growing West Chennai. From the house of Radiance.</p>
-      <script>
-      /* The hero follows the ad the visitor clicked. Ad links pass loc (searched area), cfg (2bhk / 3bhk / 4bhk)
-         and type (flats / apartments). Only the fixed values below are recognised; anything else keeps the
-         default heading above. Distances, sizes and prices are the same figures used elsewhere on this page. */
-      (function(){
-        try{
-          var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
-          var q=new URLSearchParams(location.search), saved={};
-          try{ saved=JSON.parse(sessionStorage.getItem('evb_attr')||'{}')||{}; }catch(e){}
-          /* values in this page's own link win; the saved ones only apply when the link carries none (for example on coming back to the page) */
-          var inUrl=!!(q.get('loc')||q.get('cfg')||q.get('type'));
-          var val=function(k){ var v=inUrl?q.get(k):(has(saved,k)?saved[k]:''); return String(v||'').toLowerCase().trim(); };
-          var LOC={
-            'vanagaram':{prep:'in',name:'Vanagaram',tail:', Chennai',where:'At Noombal, Vanagaram, just 900 m off Poonamallee High Road.'},
-            'noombal':{prep:'in',name:'Noombal',tail:', Chennai',where:'In Noombal, near Vanagaram, just 900 m off Poonamallee High Road.'},
-            'maduravoyal':{prep:'near',name:'Maduravoyal',tail:', Chennai',where:'At Noombal, Vanagaram, 2.7 km from Maduravoyal Flyover.'},
-            'velappanchavadi':{prep:'near',name:'Velappanchavadi',tail:', Chennai',where:'At Noombal, Vanagaram, 2.2 km from Velappanchavadi Metro.'},
-            'porur':{prep:'near',name:'Porur',tail:', Chennai',where:'At Noombal, Vanagaram, with Porur within easy reach.'},
-            'poonamallee':{prep:'off',name:'Poonamallee High Road',tail:', Chennai',where:'At Noombal, Vanagaram, 900 m off Poonamallee High Road and 5.8 km from Poonamallee Metro.'},
-            'west-chennai':{prep:'in',name:'West Chennai',tail:'',where:'At Noombal, near Vanagaram, just 900 m off Poonamallee High Road in fast-growing West Chennai.'}
-          };
-          var CFG={
-            '2bhk':{noun:'2 BHK apartments',what:'2 BHK homes of 939 to 1,145 sq ft across 6.21 acres.'},
-            '3bhk':{noun:'3 BHK apartments',what:'3 BHK homes of 1,371 to 1,734 sq ft in 2T and 3T layouts, from \u20b91.26 Cr*.'},
-            '4bhk':{noun:'4 BHK apartments',what:'4 BHK homes of 2,136 to 2,147 sq ft, only 18 in the project, from \u20b91.98 Cr*.'}
-          };
-          var TYPE={'flats':'flats','apartments':'apartments'};
-          var loc=val('loc'), cfg=val('cfg'), type=val('type');
-          var L=has(LOC,loc)?LOC[loc]:null, C=has(CFG,cfg)?CFG[cfg]:null, T=has(TYPE,type)?TYPE[type]:null;
-          if(!L && !C && !T) return;
-          var h=document.getElementById('hero-h1'), sub=document.getElementById('hero-sub');
-          if(!h || !sub) return;
-          var noun=C?C.noun:(T||'living');
-          var place=L||{prep:(noun==='living'?'at':'in'),name:'Vanagaram',tail:', Chennai',where:'At Noombal, near Vanagaram, just 900 m off Poonamallee High Road in fast-growing West Chennai.'};
-          var prep=(noun==='living' && place.name==='Vanagaram')?'at':place.prep;
-          h.textContent='Premium low-rise '+noun+' '+prep+' ';
-          var accent=document.createElement('span'); accent.className='accent'; accent.textContent=place.name; h.appendChild(accent);
-          if(place.tail) h.appendChild(document.createTextNode(place.tail));
-          sub.textContent=place.where+' '+(C?C.what:'2, 3 & 4 BHK homes across 6.21 acres.')+' From the house of Radiance.';
-        }catch(e){}
-      })();
-      </script>
-      <div class="price-row">
-        <div class="price"><small>Starting From</small>₹87 L<span style="font-size:1rem">*</span></div>
-        <div class="sqrange">2, 3 &amp; 4 BHK · 939 – 2,147 sq ft<br>40% open space</div>
-      </div>
-      <div class="hero-stats">
-        <div class="hs"><b>6.21</b><span>Acres</span></div>
-        <div class="hs"><b>460</b><span>Residences</span></div>
-        <div class="hs"><b>39</b><span>Amenities</span></div>
-        <div class="hs"><b>27,711</b><span>sq ft clubhouse</span></div>
+  <div class="hero-media">
+    <div class="hero-slides" id="hero-slides" aria-hidden="true">
+      <div class="hs-slide is-on" style="background-image:url('img/podium.jpg')"></div>
+      <div class="hs-slide" data-bg="img/night.jpg"></div>
+      <div class="hs-slide" data-bg="img/clubhouse.jpg"></div>
+    </div>
+    <span class="hero-tag">Artist's impression</span>
+    <div class="hero-card">
+      <span class="hero-badge">New Launch</span>
+      <div class="hero-card-in">
+        <h1 class="hero-name">Radiance Everbloom</h1>
+        <p class="hero-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg><span>Noombal, Vanagaram · West Chennai</span></p>
+        <ul class="hero-facts">
+          <li><small>Land parcel</small><b>6.21 Acres</b></li>
+          <li><small>Residences</small><b>460 Homes</b></li>
+          <li><small>2, 3 &amp; 4 BHK</small><b>939 – 2,147 Sq.ft</b></li>
+        </ul>
+        <ul class="hero-points">
+          <li id="hero-pt-loc">900 m off Poonamallee High Road</li>
+          <li id="hero-pt-cfg">40% open space with a vehicle-free podium</li>
+          <li>27,711 sq ft clubhouse with 39 amenities</li>
+        </ul>
+        <p class="hero-line" id="hero-line">Premium low-rise living at <span class="accent">Vanagaram</span>, Chennai</p>
+        <script>
+        /* The hero follows the ad the visitor clicked. Ad links pass loc (searched area), cfg (2bhk / 3bhk / 4bhk)
+           and type (flats / apartments). Only the fixed values below are recognised; anything else keeps the
+           default text above. Distances, sizes and prices are the same figures used elsewhere on this page. */
+        (function(){
+          try{
+            var has=function(o,k){return Object.prototype.hasOwnProperty.call(o,k);};
+            var q=new URLSearchParams(location.search), saved={};
+            try{ saved=JSON.parse(sessionStorage.getItem('evb_attr')||'{}')||{}; }catch(e){}
+            /* values in this page's own link win; the saved ones only apply when the link carries none (for example on coming back to the page) */
+            var inUrl=!!(q.get('loc')||q.get('cfg')||q.get('type'));
+            var val=function(k){ var v=inUrl?q.get(k):(has(saved,k)?saved[k]:''); return String(v||'').toLowerCase().trim(); };
+            var LOC={
+              'vanagaram':{prep:'in',name:'Vanagaram',tail:', Chennai',point:'At Noombal, Vanagaram, 900 m off Poonamallee High Road'},
+              'noombal':{prep:'in',name:'Noombal',tail:', Chennai',point:'In Noombal, near Vanagaram, 900 m off Poonamallee High Road'},
+              'maduravoyal':{prep:'near',name:'Maduravoyal',tail:', Chennai',point:'2.7 km from Maduravoyal Flyover'},
+              'velappanchavadi':{prep:'near',name:'Velappanchavadi',tail:', Chennai',point:'2.2 km from Velappanchavadi Metro'},
+              'porur':{prep:'near',name:'Porur',tail:', Chennai',point:'At Noombal, Vanagaram, with Porur within easy reach'},
+              'poonamallee':{prep:'off',name:'Poonamallee High Road',tail:', Chennai',point:'900 m off Poonamallee High Road, 5.8 km from Poonamallee Metro'},
+              'west-chennai':{prep:'in',name:'West Chennai',tail:'',point:'At Noombal, near Vanagaram, in fast-growing West Chennai'}
+            };
+            var CFG={
+              '2bhk':{noun:'2 BHK apartments',point:'2 BHK homes of 939 to 1,145 sq ft'},
+              '3bhk':{noun:'3 BHK apartments',point:'3 BHK homes of 1,371 to 1,734 sq ft, from \u20b91.26 Cr*'},
+              '4bhk':{noun:'4 BHK apartments',point:'4 BHK: only 18 homes, 2,136 to 2,147 sq ft, from \u20b91.98 Cr*'}
+            };
+            var TYPE={'flats':'flats','apartments':'apartments'};
+            var loc=val('loc'), cfg=val('cfg'), type=val('type');
+            var L=has(LOC,loc)?LOC[loc]:null, C=has(CFG,cfg)?CFG[cfg]:null, T=has(TYPE,type)?TYPE[type]:null;
+            if(!L && !C && !T) return;
+            var line=document.getElementById('hero-line'); if(!line) return;
+            var noun=C?C.noun:(T||'living');
+            var place=L||{prep:(noun==='living'?'at':'in'),name:'Vanagaram',tail:', Chennai'};
+            var prep=(noun==='living' && place.name==='Vanagaram')?'at':place.prep;
+            line.textContent='Premium low-rise '+noun+' '+prep+' ';
+            var accent=document.createElement('span'); accent.className='accent'; accent.textContent=place.name; line.appendChild(accent);
+            if(place.tail) line.appendChild(document.createTextNode(place.tail));
+            var pl=document.getElementById('hero-pt-loc'), pc=document.getElementById('hero-pt-cfg');
+            if(L && pl) pl.textContent=L.point;
+            if(C && pc) pc.textContent=C.point;
+          }catch(e){}
+        })();
+        </script>
+        <p class="hero-price-label">Price starts from</p>
+        <p class="hero-price">₹87 L<sup>*</sup><span>Onwards</span></p>
+        <a class="btn btn-magenta js-cta" data-src="hero-card" href="#lead">Enquire Now</a>
       </div>
     </div>
+    <div class="hero-dots" id="hero-dots"></div>
+  </div>
 
-    <div class="lead-card" id="lead">
-      <form id="hero-form" class="lead-form" novalidate>
-        <h3>Get Price Sheet &amp; Best Price</h3>
-        <p class="lc-sub">Floor plans, cost sheet and best price, straight to your phone.</p>
-        <div class="field"><label for="h-name">Full name</label>
-          <input id="h-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
-        <p class="err" data-for="h-name">Please enter your name.</p>
-        <div class="field"><label for="h-phone">Phone number</label>
-          <div class="phone-row">
-            <div class="cc-wrap">
-              <span class="cc-flag" id="h-flag"></span>
-              <select id="h-cc" name="cc" class="cc-select" aria-label="Country code">
-                <option value="91" selected>+91</option>
-                <option value="971">+971</option>
-                <option value="968">+968</option>
-                <option value="966">+966</option>
-                <option value="974">+974</option>
-                <option value="965">+965</option>
-                <option value="65">+65</option>
-                <option value="60">+60</option>
-                <option value="1">+1</option>
-                <option value="44">+44</option>
-                <option value="61">+61</option>
-              </select>
-            </div>
-            <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
-          </div></div>
-        <p class="err" data-for="h-phone">Please enter a valid 10-digit mobile number.</p>
-        <div class="field"><label for="h-config">Configuration of interest</label>
-          <select id="h-config" name="configuration"><option value="">Select</option><option>2 BHK</option><option>3 BHK (2T)</option><option>3 BHK (3T)</option><option>4 BHK</option><option>Not sure yet</option></select></div>
-        <label class="consent"><input type="checkbox" name="consent" required />
-          <span>I agree to be contacted about Radiance Everbloom and accept the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
-        <p class="err" data-for="consent">Please tick the consent box to continue.</p>
-        <button type="submit" class="btn btn-magenta btn-block">Get Price Sheet &amp; Best Price →</button>
-        <p class="form-note" id="hero-note"></p>
-      </form>
-      <div class="ok-msg" id="hero-ok"><div class="ok-ic">🌸</div><h3>Thank you!</h3><p>Our sales team will reach out shortly with the price sheet and pricing details.</p></div>
+  <div class="lead-card hero-form" id="lead">
+    <div class="hf-brand">
+      <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><use href="#emblem"/></svg>
+      <div class="brand-txt"><div class="nm">Everbloom</div><div class="byr">by Radiance</div></div>
     </div>
+    <p class="hf-desk">Priority Enquiry Desk</p>
+    <form id="hero-form" class="lead-form" novalidate>
+    <h3>Get Price Sheet &amp; Best Price</h3>
+    <p class="lc-sub">Floor plans, cost sheet and best price, straight to your phone.</p>
+    <div class="field"><label for="h-name">Full name</label>
+    <input id="h-name" name="name" type="text" placeholder="Your name" autocomplete="name" required /></div>
+    <p class="err" data-for="h-name">Please enter your name.</p>
+    <div class="field"><label for="h-phone">Phone number</label>
+    <div class="phone-row">
+    <div class="cc-wrap">
+    <span class="cc-flag" id="h-flag"></span>
+    <select id="h-cc" name="cc" class="cc-select" aria-label="Country code">
+    <option value="91" selected>+91</option>
+    <option value="971">+971</option>
+    <option value="968">+968</option>
+    <option value="966">+966</option>
+    <option value="974">+974</option>
+    <option value="965">+965</option>
+    <option value="65">+65</option>
+    <option value="60">+60</option>
+    <option value="1">+1</option>
+    <option value="44">+44</option>
+    <option value="61">+61</option>
+    </select>
+    </div>
+    <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel" required />
+    </div></div>
+    <p class="err" data-for="h-phone">Please enter a valid 10-digit mobile number.</p>
+    <div class="field"><label for="h-config">Configuration of interest</label>
+    <select id="h-config" name="configuration"><option value="">Select</option><option>2 BHK</option><option>3 BHK (2T)</option><option>3 BHK (3T)</option><option>4 BHK</option><option>Not sure yet</option></select></div>
+    <label class="consent"><input type="checkbox" name="consent" required />
+    <span>I agree to be contacted about Radiance Everbloom and accept the <a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+    <p class="err" data-for="consent">Please tick the consent box to continue.</p>
+    <button type="submit" class="btn btn-magenta btn-block">Get Price Sheet &amp; Best Price →</button>
+    <p class="form-note" id="hero-note"></p>
+    </form>
+    <div class="ok-msg" id="hero-ok"><div class="ok-ic"><svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><use href="#emblem"/></svg></div><h3>Thank you!</h3><p>Our sales team will reach out shortly with the price sheet and pricing details.</p></div>
+    <ul class="hf-perks">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Cost sheet</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 10h9M13 4v16M13 15h7"/></svg>Floor plans</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="1.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>Site visit slot</li>
+    </ul>
   </div>
 </section>
+<script>
+/* Hero image slider: the first image paints with the page, the others load after everything else. */
+(function(){
+  try{
+    var box=document.getElementById('hero-slides'), dotsBox=document.getElementById('hero-dots');
+    if(!box || !dotsBox) return;
+    var slides=box.querySelectorAll('.hs-slide'); if(slides.length<2) return;
+    var i=0, timer=null, dots=[];
+    var show=function(n){ slides[i].classList.remove('is-on'); dots[i].classList.remove('is-on'); i=(n+slides.length)%slides.length; slides[i].classList.add('is-on'); dots[i].classList.add('is-on'); };
+    for(var k=0;k<slides.length;k++){ (function(k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show image '+(k+1)); if(k===0) b.className='is-on';
+      b.addEventListener('click',function(){ show(k); start(); }); dotsBox.appendChild(b); dots.push(b); })(k); }
+    var still=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start=function(){ if(timer) clearInterval(timer); if(still) return; timer=setInterval(function(){ if(!document.hidden) show(i+1); },5500); };
+    var loadRest=function(){ for(var k=1;k<slides.length;k++){ var u=slides[k].getAttribute('data-bg'); if(u) slides[k].style.backgroundImage="url('"+u+"')"; } setTimeout(start,1200); };
+    if(document.readyState==='complete') loadRest(); else window.addEventListener('load',loadRest);
+  }catch(e){}
+})();
+</script>
 
 <!-- ===== INTRO BAND ===== -->
 <section class="sec identity">
@@ -678,7 +765,7 @@ footer.site .disc{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
           <button type="submit" class="btn btn-magenta btn-block">Send Me the Price Sheet →</button>
           <p class="form-note" id="final-note"></p>
         </form>
-        <div class="ok-msg" id="final-ok"><div class="ok-ic">🌸</div><h3>Thank you!</h3><p>Our team will be in touch shortly with your price sheet and floor plans.</p></div>
+        <div class="ok-msg" id="final-ok"><div class="ok-ic"><svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><use href="#emblem"/></svg></div><h3>Thank you!</h3><p>Our team will be in touch shortly with your price sheet and floor plans.</p></div>
       </div>
     </div>
   </div>
